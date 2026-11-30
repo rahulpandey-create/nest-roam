@@ -3,12 +3,17 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { BookOpen, FileText, Image as ImageIcon, Search, SlidersHorizontal, Eye, Upload, Check, ChevronLeft, ChevronRight, Save, Send } from "lucide-react";
 import { API, adminRequest } from "./adminApi";
 import RichTextEditor from "./RichTextEditor";
+import SchemaSettings from "./SchemaSettings";
+import { buildBlogSchema } from "../seo/schemaBuilder";
+import { seoConfig } from "../seo/schemaUtils";
+import { formatJsonLdForEditor, validateJsonLd } from "../seo/schemaSettings";
 import "./blogEditor.css";
 
 const emptyBlog = {
   title: "", slug: "", excerpt: "", content: "", featured_image: "",
   featured_image_alt: "", category: "Travel Guides", tags: [],
-  meta_title: "", meta_description: "", focus_keyword: "", status: "draft",
+  meta_title: "", meta_description: "", focus_keyword: "",
+  schema_enabled: true, schema_mode: "auto", schema_custom_json: "", status: "draft",
 };
 
 const steps = [
@@ -57,7 +62,14 @@ export default function BlogEditor() {
       .then((response) => {
         if (!active) return;
         const item = response.blog;
-        setForm({ ...emptyBlog, ...item, tags: Array.isArray(item.tags) ? item.tags : [] });
+        setForm({
+          ...emptyBlog,
+          ...item,
+          tags: Array.isArray(item.tags) ? item.tags : [],
+          schema_enabled: item.schema_enabled !== 0 && item.schema_enabled !== "0" && item.schema_enabled !== false,
+          schema_mode: item.schema_mode === "custom" ? "custom" : "auto",
+          schema_custom_json: formatJsonLdForEditor(item.schema_custom_json),
+        });
         setTagInput((item.tags || []).join(", "));
         setSlugEdited(true);
       })
@@ -69,6 +81,9 @@ export default function BlogEditor() {
   const previewImage = useMemo(() => imageUrl(form.featured_image), [form.featured_image]);
   const wordCount = useMemo(() => (form.content || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").trim().match(/\S+/g)?.length || 0, [form.content]);
   const readTime = Math.max(1, Math.ceil(wordCount / 200));
+  const schemaSlug = slugify(form.slug || form.title);
+  const schemaCanonicalUrl = `${seoConfig.site.url.replace(/\/$/, "")}/blogs/${encodeURIComponent(schemaSlug)}`;
+  const generatedSchema = buildBlogSchema(form, schemaCanonicalUrl, { site: seoConfig.site, apiBase: API });
 
   function update(name, value) {
     setForm((current) => ({ ...current, [name]: value }));
@@ -105,6 +120,14 @@ export default function BlogEditor() {
       setStep(0);
       setError("Add an article title before saving.");
       return;
+    }
+    if (form.schema_enabled && form.schema_mode === "custom") {
+      const schemaValidation = validateJsonLd(form.schema_custom_json);
+      if (!schemaValidation.valid) {
+        setStep(3);
+        setError(`Schema JSON-LD: ${schemaValidation.message}`);
+        return;
+      }
     }
     if (nextStatus === "published") {
       const missing = [];
@@ -191,6 +214,16 @@ export default function BlogEditor() {
           <h3 className="mt-1 line-clamp-2 text-xl font-medium text-[#1a0dab]">{form.meta_title || form.title || "Your article title"}</h3>
           <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-600">{form.meta_description || form.excerpt || "Your article description will appear here."}</p>
         </div>
+        <SchemaSettings
+          schemaType="BlogPosting"
+          enabled={form.schema_enabled}
+          mode={form.schema_mode}
+          customJson={form.schema_custom_json}
+          generatedSchema={generatedSchema}
+          onEnabledChange={(value) => update("schema_enabled", value)}
+          onModeChange={(value) => update("schema_mode", value)}
+          onCustomJsonChange={(value) => update("schema_custom_json", value)}
+        />
       </div>
     );
     return (

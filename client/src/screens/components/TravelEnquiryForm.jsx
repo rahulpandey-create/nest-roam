@@ -47,7 +47,7 @@ const FieldIcon = ({ type }) => {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="w-[22px] h-[22px] shrink-0 text-[#8fc31f]"
+      className="w-5.5 h-5.5 shrink-0 text-[#8fc31f]"
     >
       {paths[type]}
     </svg>
@@ -159,20 +159,18 @@ const TravelEnquiryForm = ({
             }}
             required
             disabled={isSubmitting}
-            className={`${inputStyle} cursor-pointer ${
-              destination ? "text-[#333]" : "text-[#808080]"
-            }`}
+            className={`${inputStyle} cursor-pointer ${destination ? "text-[#333]" : "text-[#808080]"
+              }`}
           >
-            <option value="" disabled>
-              Preferred Destination
-            </option>
+
             <option value="Dharamshala">Dharamshala</option>
             <option value="Mcleod Ganj">Mcleod Ganj</option>
             <option value="Manali">Manali</option>
             <option value="Shimla">Shimla</option>
             <option value="Kasol">Kasol</option>
             <option value="Spiti">Spiti Valley</option>
-            <option value="custom">Other Destination</option>
+            <option value="custom">Enter Custom Destination</option>
+
           </select>
         </div>
 
@@ -186,7 +184,7 @@ const TravelEnquiryForm = ({
               name="destination"
               value={customDestination}
               onChange={(e) => setCustomDestination(e.target.value)}
-              placeholder="Enter Custom Destination*"
+              placeholder="Enter Custom Destination Here*"
               required
               maxLength={100}
               disabled={isSubmitting}
@@ -225,13 +223,9 @@ const TravelEnquiryForm = ({
             }}
             required
             disabled={isSubmitting}
-            className={`${inputStyle} cursor-pointer ${
-              travellers ? "text-[#333]" : "text-[#808080]"
-            }`}
+            className={`${inputStyle} cursor-pointer ${travellers ? "text-[#333]" : "text-[#808080]"
+              }`}
           >
-            <option value="" disabled>
-              Travellers
-            </option>
             <option value="1">1 Traveller</option>
             <option value="2">2 Travellers</option>
             <option value="3-5">3-5 Travellers</option>
@@ -277,11 +271,10 @@ const TravelEnquiryForm = ({
       {status.message && (
         <p
           role={status.type === "error" ? "alert" : "status"}
-          className={`mt-5 text-sm font-medium ${
-            status.type === "success"
-              ? "text-green-700"
-              : "text-red-600"
-          }`}
+          className={`mt-5 text-sm font-medium ${status.type === "success"
+            ? "text-green-700"
+            : "text-red-600"
+            }`}
         >
           {status.message}
         </p>

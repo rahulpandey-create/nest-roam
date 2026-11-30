@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { buildStructuredData, getSeoPage, isSeoPath, normalizeSeoPath, seoConfig } from "./schemaUtils";
+import { buildBlogSchema } from "./schemaBuilder";
+import { renderStructuredData, resolveContentSchema } from "./schemaSettings";
 import { API } from "../admin/adminApi";
 
 const siteIndexable = import.meta.env.VITE_SITE_INDEXABLE !== "false";
@@ -30,21 +32,8 @@ function upsertCanonical(url) {
   element.setAttribute("href", url);
 }
 
-function setStructuredData(schema) {
-  const id = "nestroam-structured-data";
-  let element = document.getElementById(id);
-  if (!schema) { element?.remove(); return; }
-  if (!element) {
-    element = document.createElement("script");
-    element.id = id;
-    element.type = "application/ld+json";
-    document.head.appendChild(element);
-  }
-  element.textContent = JSON.stringify(schema);
-}
-
 function updateStructuredData(pathname) {
-  setStructuredData(buildStructuredData(pathname));
+  renderStructuredData(buildStructuredData(pathname));
 }
 
 function absoluteImage(path) {
@@ -53,41 +42,6 @@ function absoluteImage(path) {
   return `${API}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-function blogSchema(blog, canonicalUrl) {
-  const organizationId = `${seoConfig.site.url}/#organization`;
-  const graph = [
-    {
-      "@type": "Organization",
-      "@id": organizationId,
-      name: seoConfig.site.name,
-      url: seoConfig.site.url,
-      logo: { "@type": "ImageObject", url: `${seoConfig.site.url}${seoConfig.site.logo}` },
-    },
-    {
-      "@type": "BlogPosting",
-      headline: blog.title,
-      description: blog.meta_description || blog.excerpt || "",
-      image: [absoluteImage(blog.featured_image)],
-      datePublished: blog.published_at || blog.created_at,
-      dateModified: blog.updated_at || blog.published_at || blog.created_at,
-      author: { "@type": "Person", name: blog.author_name || "Nestroam Holidays" },
-      publisher: { "@id": organizationId },
-      mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
-      articleSection: blog.category || "Travel Guides",
-      keywords: Array.isArray(blog.tags) ? blog.tags.join(", ") : "",
-      inLanguage: "en-IN",
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.site.url },
-        { "@type": "ListItem", position: 2, name: "Travel Blog", item: `${seoConfig.site.url}/blogs` },
-        { "@type": "ListItem", position: 3, name: blog.title, item: canonicalUrl },
-      ],
-    },
-  ];
-  return { "@context": "https://schema.org", "@graph": graph };
-}
 
 function updateSocialMeta({ title, description, canonicalUrl, image, type = "website" }) {
   upsertMeta('meta[property="og:type"]', { property: "og:type" }, type);
@@ -130,7 +84,7 @@ export default function SEO() {
         type: "article",
       });
       upsertCanonical(`${seoConfig.site.url}${normalizedPath}`);
-      setStructuredData(null);
+      renderStructuredData(null);
       fetch(`${API}/api/blogs/${encodeURIComponent(blogMatch[1])}`)
         .then(async (response) => {
           const result = await response.json().catch(() => ({}));
@@ -148,14 +102,15 @@ export default function SEO() {
           upsertMeta('meta[name="robots"]', { name: "robots" }, siteIndexable ? "index, follow" : "noindex, follow");
           updateSocialMeta({ title, description, canonicalUrl, image, type: "article" });
           upsertCanonical(canonicalUrl);
-          setStructuredData(blogSchema(blog, canonicalUrl));
+          const generatedSchema = buildBlogSchema(blog, canonicalUrl, { site: seoConfig.site, apiBase: API });
+          renderStructuredData(resolveContentSchema(blog, generatedSchema));
         })
         .catch(() => {
           if (!active) return;
           document.title = "Article Not Found | Nestroam Holidays";
           upsertMeta('meta[name="robots"]', { name: "robots" }, "noindex, nofollow");
           upsertCanonical(null);
-          setStructuredData(null);
+          renderStructuredData(null);
         });
       return () => { active = false; };
     }
@@ -167,7 +122,10 @@ export default function SEO() {
     const ogImage = `${seoConfig.site.url}${seoConfig.site.ogImage}`;
 
     // Dynamic package pages own their metadata after their published record loads.
-    if (/^\/tour-packages\/[^/]+$/.test(normalizedPath) && !knownSeoPath) return () => { active = false; };
+    if (/^\/tour-packages\/[^/]+$/.test(normalizedPath) && !knownSeoPath) {
+      renderStructuredData(null);
+      return () => { active = false; };
+    }
 
     document.title = page.title;
     upsertMeta('meta[name="description"]', { name: "description" }, page.description);

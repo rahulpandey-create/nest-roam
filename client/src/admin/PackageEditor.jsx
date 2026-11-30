@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { API, adminRequest } from "./adminApi";
+import SchemaSettings from "./SchemaSettings";
+import { buildPackageSchema } from "../seo/schemaBuilder";
+import { seoConfig } from "../seo/schemaUtils";
+import { formatJsonLdForEditor, validateJsonLd } from "../seo/schemaSettings";
 
 const empty = {
   title: "",
@@ -17,11 +21,16 @@ const empty = {
   display_order: 0,
   meta_title: "",
   meta_description: "",
+  schema_enabled: true,
+  schema_mode: "auto",
+  schema_custom_json: "",
   itinerary: [],
   inclusions: [],
   exclusions: [],
   gallery: [],
 };
+
+const slugify = (value) => String(value || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120);
 
 const lines = (value) =>
   Array.isArray(value) ? value.join("\n") : "";
@@ -68,6 +77,9 @@ export default function PackageEditor() {
         setForm({
           ...empty,
           ...item,
+          schema_enabled: item.schema_enabled !== 0 && item.schema_enabled !== "0" && item.schema_enabled !== false,
+          schema_mode: item.schema_mode === "custom" ? "custom" : "auto",
+          schema_custom_json: formatJsonLdForEditor(item.schema_custom_json),
           status,
           price: item.price ?? "",
           is_featured: Boolean(item.is_featured),
@@ -138,6 +150,14 @@ export default function PackageEditor() {
       meta_title: form.meta_title || form.title,
       meta_description: form.meta_description || form.short_description,
     };
+
+    if (payload.schema_enabled && payload.schema_mode === "custom") {
+      const schemaValidation = validateJsonLd(payload.schema_custom_json);
+      if (!schemaValidation.valid) {
+        setError(`Schema JSON-LD: ${schemaValidation.message}`);
+        return;
+      }
+    }
 
     if (payload.status === "published") {
       const missing = [
@@ -227,6 +247,9 @@ export default function PackageEditor() {
   }
 
   const isPublished = form.status === "published";
+  const schemaSlug = slugify(form.slug || form.title);
+  const schemaCanonicalUrl = `${seoConfig.site.url.replace(/\/$/, "")}/tour-packages/${encodeURIComponent(schemaSlug)}`;
+  const generatedSchema = buildPackageSchema(form, schemaCanonicalUrl, { site: seoConfig.site, apiBase: API });
 
   return (
     <form onSubmit={submit} className="mx-auto max-w-3xl">
@@ -351,7 +374,7 @@ export default function PackageEditor() {
             className="mt-2 block w-full rounded-xl border border-slate-300 p-3 font-normal"
           />
           <span className="mt-1 block text-xs font-normal text-slate-500">
-            Use one clear JPG, PNG, WEBP or AVIF photo. Maximum 5 MB.
+            Use one clear JPG, PNG, WEBP or AVIF photo. Maximum 1 MB.
           </span>
 
           {(cover || form.cover_image) && (
@@ -474,6 +497,19 @@ export default function PackageEditor() {
           </div>
         )}
       </section>
+
+      <div className="mt-5">
+        <SchemaSettings
+          schemaType="TouristTrip"
+          enabled={form.schema_enabled}
+          mode={form.schema_mode}
+          customJson={form.schema_custom_json}
+          generatedSchema={generatedSchema}
+          onEnabledChange={(value) => setForm((current) => ({ ...current, schema_enabled: value }))}
+          onModeChange={(value) => setForm((current) => ({ ...current, schema_mode: value }))}
+          onCustomJsonChange={(value) => setForm((current) => ({ ...current, schema_custom_json: value }))}
+        />
+      </div>
 
       <div className="mt-6 flex flex-wrap justify-end gap-3">
         <Link

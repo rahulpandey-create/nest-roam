@@ -6,9 +6,16 @@ import {
 import TravelEnquiry from "../TravelEnquiry";
 import { API } from "../../admin/adminApi";
 import { seoConfig } from "../../seo/schemaUtils";
+import { buildPackageSchema } from "../../seo/schemaBuilder";
+import { renderStructuredData, resolveContentSchema } from "../../seo/schemaSettings";
 
 const siteIndexable = import.meta.env.VITE_SITE_INDEXABLE === "true";
 const absolute = (path) => new URL(path, `${seoConfig.site.url}/`).toString();
+const packageImageUrl = (path) => {
+  if (!path) return absolute(seoConfig.site.ogImage);
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API}${String(path).startsWith("/") ? path : `/${path}`}`;
+};
 
 function setMeta(selector, attributes, value) {
   let element = document.head.querySelector(selector);
@@ -34,7 +41,7 @@ function setPackageSeo(item, slug) {
   const title = item.meta_title?.trim() || `${item.title} | Nestroam Holidays`;
   const description = item.meta_description?.trim() || item.short_description?.trim() || item.description?.trim() || `Explore ${item.title} with Nestroam Holidays.`;
   const canonical = absolute(`/tour-packages/${encodeURIComponent(slug)}`);
-  const image = item.cover_image?.startsWith("http") ? item.cover_image : absolute(item.cover_image || seoConfig.site.ogImage);
+  const image = packageImageUrl(item.cover_image);
   document.title = title;
   setMeta('meta[name="description"]', { name: "description" }, description);
   setMeta('meta[name="robots"]', { name: "robots" }, siteIndexable ? "index, follow" : "noindex, follow");
@@ -49,12 +56,15 @@ function setPackageSeo(item, slug) {
   setMeta('meta[name="twitter:description"]', { name: "twitter:description" }, description);
   setMeta('meta[name="twitter:image"]', { name: "twitter:image" }, image);
   setCanonical(canonical);
+  const generatedSchema = buildPackageSchema(item, canonical, { site: seoConfig.site, apiBase: API });
+  renderStructuredData(resolveContentSchema(item, generatedSchema));
 }
 
 function setLoadingSeo(slug) {
   document.title = "Tour package | Nestroam Holidays";
   setMeta('meta[name="robots"]', { name: "robots" }, "noindex, follow");
   setCanonical(absolute(`/tour-packages/${encodeURIComponent(slug)}`));
+  renderStructuredData(null);
 }
 
 export default function DynamicPackage() {
@@ -101,6 +111,7 @@ export default function DynamicPackage() {
         if (active) {
           setError(fetchError.message);
           document.title = "Package Not Found | Nestroam Holidays";
+          renderStructuredData(null);
           setMeta(
             'meta[name="robots"]',
             { name: "robots" },
@@ -120,7 +131,7 @@ export default function DynamicPackage() {
   if (loading) return <main className="grid min-h-[60vh] place-items-center px-5"><p className="text-sm text-slate-500" role="status">Loading tour details…</p></main>;
   if (error || !item) return <main className="grid min-h-[60vh] place-items-center px-5 text-center"><div className="max-w-lg"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#719f18]">Nestroam Holidays</p><h1 className="mt-3 text-3xl font-bold text-[#1d2d50]">Package unavailable</h1><p className="mt-3 text-slate-600">{error || "This tour package could not be found."}</p><Link to="/tour-packages" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1d2d50] px-6 py-3 font-semibold text-white">Browse packages <ArrowRight size={17} /></Link></div></main>;
 
-  const image = item.cover_image?.startsWith("http") ? item.cover_image : `${API}${item.cover_image}`;
+  const image = packageImageUrl(item.cover_image);
   const hasPrice = item.price !== null && item.price !== undefined && item.price !== "" && Number.isFinite(Number(item.price));
   const price = hasPrice ? `₹${Number(item.price).toLocaleString("en-IN")}` : "Price on request";
   const gallery = Array.isArray(item.gallery) ? item.gallery : [];
@@ -188,7 +199,7 @@ export default function DynamicPackage() {
 
         {gallery.length > 0 && <section className="mt-14">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#719f18]">Get inspired</p><h2 className="mt-3 text-3xl font-bold text-[#1d2d50]">Tour gallery</h2>
-          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">{gallery.map((src, index) => { const url = src.startsWith("http") ? src : `${API}${src}`; return <img key={`${src}-${index}`} src={url} alt={`${item.title} - view ${index + 1}`} className="h-40 w-full rounded-2xl object-cover sm:h-52" loading="lazy" />; })}</div>
+          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">{gallery.map((src, index) => { const url = packageImageUrl(src); return <img key={`${src}-${index}`} src={url} alt={`${item.title} - view ${index + 1}`} className="h-40 w-full rounded-2xl object-cover sm:h-52" loading="lazy" />; })}</div>
         </section>}
 
         {(inclusions.length > 0 || exclusions.length > 0) && <section className="mt-14 grid gap-8 rounded-3xl bg-[#f7f9f4] p-6 sm:grid-cols-2 sm:p-8">

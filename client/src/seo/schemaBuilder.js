@@ -242,7 +242,7 @@ export function buildStructuredData(pathname = "/", config) {
       description: page.description,
       image: { "@id": imageId },
       provider: { "@id": organizationId },
-      touristDestination: { "@id": destinationId },
+      itinerary: { "@id": destinationId },
     };
     // Only add a price when the corresponding package page visibly displays it.
     if (Number.isFinite(page.visiblePrice)) {
@@ -294,6 +294,221 @@ export function buildStructuredData(pathname = "/", config) {
       })),
     });
   }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+
+function cleanSchemaText(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim();
+}
+
+function schemaImageUrl(path, siteUrl, apiBase = "") {
+  if (!path) return "";
+  const value = String(path).trim();
+  if (/^https?:\/\//i.test(value)) return value;
+  const normalizedPath = value.startsWith("/") ? value : `/${value}`;
+  const base = normalizedPath.startsWith("/uploads/") && apiBase
+    ? apiBase.replace(/\/$/, "")
+    : siteUrl.replace(/\/$/, "");
+  return `${base}${normalizedPath}`;
+}
+
+function schemaDate(value) {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+}
+
+function schemaOrganization(site) {
+  const siteUrl = site.url.replace(/\/$/, "");
+  const agency = {
+    "@type": "TravelAgency",
+    "@id": `${siteUrl}/#organization`,
+    name: site.name,
+    url: `${siteUrl}/`,
+    ...(site.logo ? { logo: { "@type": "ImageObject", url: absoluteUrl(site.logo, siteUrl) } } : {}),
+    ...(site.ogImage ? { image: absoluteUrl(site.ogImage, siteUrl) } : {}),
+    ...(site.description ? { description: site.description } : {}),
+    ...(site.areaServed ? {
+      areaServed: { "@type": "AdministrativeArea", name: site.areaServed },
+    } : {}),
+    ...(Array.isArray(site.sameAs) && site.sameAs.length ? { sameAs: site.sameAs } : {}),
+  };
+
+  if (site.telephone || site.email) {
+    agency.contactPoint = [{
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      ...(site.telephone ? { telephone: site.telephone } : {}),
+      ...(site.email ? { email: site.email } : {}),
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+    }];
+  }
+  return agency;
+}
+
+function schemaLanguage(site) {
+  return String(site.locale || "en-IN").replace(/_/g, "-");
+}
+
+/** Build the structured-data graph for a database-backed blog article. */
+export function buildBlogSchema(blog = {}, canonicalUrl, options = {}) {
+  const site = options.site;
+  if (!site?.url || !cleanSchemaText(blog.title)) return null;
+
+  const siteUrl = site.url.replace(/\/$/, "");
+  const pageUrl = canonicalUrl || absoluteUrl(`/blogs/${encodeURIComponent(blog.slug || "")}`, siteUrl);
+  const organizationId = `${siteUrl}/#organization`;
+  const websiteId = `${siteUrl}/#website`;
+  const webpageId = `${pageUrl}#webpage`;
+  const blogPostingId = `${pageUrl}#blogposting`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const image = schemaImageUrl(blog.featured_image, siteUrl, options.apiBase);
+  const description = cleanSchemaText(blog.meta_description || blog.excerpt);
+  const published = schemaDate(blog.published_at || blog.created_at);
+  const modified = schemaDate(blog.updated_at || blog.published_at || blog.created_at);
+  const authorName = cleanSchemaText(blog.author_name || site.name);
+  const tags = Array.isArray(blog.tags) ? blog.tags.map(cleanSchemaText).filter(Boolean) : [];
+
+  const organization = schemaOrganization(site);
+  const graph = [
+    organization,
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: `${siteUrl}/`,
+      name: site.name,
+      publisher: { "@id": organizationId },
+      inLanguage: schemaLanguage(site),
+    },
+    {
+      "@type": "WebPage",
+      "@id": webpageId,
+      url: pageUrl,
+      name: cleanSchemaText(blog.meta_title || blog.title),
+      ...(description ? { description } : {}),
+      isPartOf: { "@id": websiteId },
+      breadcrumb: { "@id": breadcrumbId },
+      mainEntity: { "@id": blogPostingId },
+      inLanguage: schemaLanguage(site),
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": blogPostingId,
+      headline: cleanSchemaText(blog.title),
+      ...(description ? { description } : {}),
+      ...(image ? { image: [image] } : {}),
+      ...(published ? { datePublished: published } : {}),
+      ...(modified ? { dateModified: modified } : {}),
+      author: { "@type": "Person", name: authorName },
+      publisher: { "@id": organizationId },
+      mainEntityOfPage: { "@id": webpageId },
+      ...(cleanSchemaText(blog.category) ? { articleSection: cleanSchemaText(blog.category) } : {}),
+      ...(tags.length ? { keywords: tags.join(", ") } : {}),
+      inLanguage: schemaLanguage(site),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Travel Blog", item: `${siteUrl}/blogs` },
+        { "@type": "ListItem", position: 3, name: cleanSchemaText(blog.title), item: pageUrl },
+      ],
+    },
+  ];
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/** Build structured data for a published dynamic tour-package page. */
+export function buildPackageSchema(item = {}, canonicalUrl, options = {}) {
+  const site = options.site;
+  if (!site?.url || !cleanSchemaText(item.title)) return null;
+
+  const siteUrl = site.url.replace(/\/$/, "");
+  const pageUrl = canonicalUrl || absoluteUrl(`/tour-packages/${encodeURIComponent(item.slug || "")}`, siteUrl);
+  const organizationId = `${siteUrl}/#organization`;
+  const websiteId = `${siteUrl}/#website`;
+  const webpageId = `${pageUrl}#webpage`;
+  const tripId = `${pageUrl}#touristtrip`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const image = schemaImageUrl(item.cover_image, siteUrl, options.apiBase);
+  const gallery = Array.isArray(item.gallery) ? item.gallery : [];
+  const images = [image, ...gallery.map((entry) => schemaImageUrl(entry, siteUrl, options.apiBase))].filter(Boolean);
+  const description = cleanSchemaText(item.short_description || item.description);
+  const destination = cleanSchemaText(item.destination);
+  const organization = schemaOrganization(site);
+  const price = item.price === "" || item.price == null ? null : Number(item.price);
+  const hasPrice = Number.isFinite(price) && price >= 0;
+
+  const trip = {
+    "@type": "TouristTrip",
+    "@id": tripId,
+    name: cleanSchemaText(item.title),
+    url: pageUrl,
+    ...(description ? { description } : {}),
+    ...(images.length ? { image: [...new Set(images)] } : {}),
+    provider: { "@id": organizationId },
+    mainEntityOfPage: { "@id": webpageId },
+    ...(destination ? {
+      itinerary: (() => {
+        const destinations = destination.split(/\s*(?:,|;|→|->)\s*/).map(cleanSchemaText).filter(Boolean);
+        if (destinations.length <= 1) return { "@type": "Place", name: destination };
+        return {
+          "@type": "ItemList",
+          itemListElement: destinations.map((name, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: { "@type": "Place", name },
+          })),
+        };
+      })(),
+    } : {}),
+  };
+  if (hasPrice) {
+    trip.offers = {
+      "@type": "Offer",
+      url: pageUrl,
+      price: price.toFixed(2),
+      priceCurrency: "INR",
+    };
+  }
+
+  const graph = [
+    organization,
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: `${siteUrl}/`,
+      name: site.name,
+      publisher: { "@id": organizationId },
+      inLanguage: schemaLanguage(site),
+    },
+    {
+      "@type": "WebPage",
+      "@id": webpageId,
+      url: pageUrl,
+      name: cleanSchemaText(item.meta_title || item.title),
+      ...(description ? { description } : {}),
+      isPartOf: { "@id": websiteId },
+      breadcrumb: { "@id": breadcrumbId },
+      mainEntity: { "@id": tripId },
+      inLanguage: schemaLanguage(site),
+    },
+    trip,
+    {
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Tour packages", item: `${siteUrl}/tour-packages` },
+        { "@type": "ListItem", position: 3, name: destination || cleanSchemaText(item.title), item: pageUrl },
+      ],
+    },
+  ];
 
   return { "@context": "https://schema.org", "@graph": graph };
 }
