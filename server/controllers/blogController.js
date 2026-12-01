@@ -1,5 +1,6 @@
 const db = require("../config/db");
 const sanitizeHtml = require("sanitize-html");
+const { parseSchemaValue, validateSchemaSettings } = require("../utils/schemaSettings");
 
 const clean = (value, max = 1000) => String(value ?? "").trim().slice(0, max);
 const slugify = (value) => clean(value, 180)
@@ -50,6 +51,9 @@ const safeContent = (value) => sanitizeHtml(String(value ?? ""), {
 const parseTagsFromRow = (row) => ({
   ...row,
   tags: parseTags(row.tags),
+  schema_custom_json: parseSchemaValue(row.schema_custom_json),
+  schema_enabled: row.schema_enabled == null ? 1 : Number(row.schema_enabled),
+  schema_mode: row.schema_mode || "auto",
   read_time: calculateReadTime(row.content),
 });
 
@@ -77,6 +81,8 @@ function validate(body) {
   const metaTitle = clean(body.meta_title || title, 180);
   const metaDescription = clean(body.meta_description || excerpt, 320);
   const focusKeyword = clean(body.focus_keyword, 180);
+  const schemaSettings = validateSchemaSettings(body);
+  if (schemaSettings.error) return { error: schemaSettings.error };
 
   if (!title) return { error: "Article title is required." };
   if (!slug) return { error: "Enter a valid URL slug using letters, numbers and hyphens." };
@@ -99,6 +105,7 @@ function validate(body) {
       meta_title: metaTitle || null,
       meta_description: metaDescription || null,
       focus_keyword: focusKeyword || null,
+      ...schemaSettings.data,
       status,
     },
   };
@@ -159,7 +166,7 @@ exports.getPublic = async (req, res, next) => {
   try {
     const slug = slugify(req.params.slug);
     const [rows] = await db.execute(
-      "SELECT id, title, slug, excerpt, content, featured_image, featured_image_alt, category, tags, author_name, published_at, created_at, updated_at, meta_title, meta_description, focus_keyword FROM blogs WHERE slug = ? AND status = 'published' LIMIT 1",
+      "SELECT id, title, slug, excerpt, content, featured_image, featured_image_alt, category, tags, author_name, published_at, created_at, updated_at, meta_title, meta_description, focus_keyword, schema_enabled, schema_mode, schema_custom_json FROM blogs WHERE slug = ? AND status = 'published' LIMIT 1",
       [slug]
     );
     if (!rows[0]) return res.status(404).json({ success: false, message: "Article not found." });
@@ -211,9 +218,9 @@ exports.create = async (req, res, next) => {
     if (existing.length) return res.status(409).json({ success: false, message: "That URL slug is already in use. Choose another one." });
     const publishedAt = data.status === "published" ? new Date() : null;
     const [result] = await db.execute(
-      `INSERT INTO blogs (title, slug, excerpt, content, featured_image, featured_image_alt, category, tags, meta_title, meta_description, focus_keyword, status, author_id, author_name, published_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [data.title, data.slug, data.excerpt, data.content, data.featured_image, data.featured_image_alt, data.category, data.tags, data.meta_title, data.meta_description, data.focus_keyword, data.status, req.admin?.id || null, clean(req.admin?.name || "Nestroam Holidays", 120), publishedAt]
+      `INSERT INTO blogs (title, slug, excerpt, content, featured_image, featured_image_alt, category, tags, meta_title, meta_description, focus_keyword, schema_enabled, schema_mode, schema_custom_json, status, author_id, author_name, published_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [data.title, data.slug, data.excerpt, data.content, data.featured_image, data.featured_image_alt, data.category, data.tags, data.meta_title, data.meta_description, data.focus_keyword, data.schema_enabled, data.schema_mode, data.schema_custom_json == null ? null : JSON.stringify(data.schema_custom_json), data.status, req.admin?.id || null, clean(req.admin?.name || "Nestroam Holidays", 120), publishedAt]
     );
     return res.status(201).json({ success: true, id: result.insertId, message: data.status === "published" ? "Article published." : "Draft saved." });
   } catch (error) {
@@ -235,8 +242,8 @@ exports.update = async (req, res, next) => {
       ? (existingRows[0].published_at || new Date())
       : null;
     await db.execute(
-      `UPDATE blogs SET title = ?, slug = ?, excerpt = ?, content = ?, featured_image = ?, featured_image_alt = ?, category = ?, tags = ?, meta_title = ?, meta_description = ?, focus_keyword = ?, status = ?, published_at = ? WHERE id = ?`,
-      [data.title, data.slug, data.excerpt, data.content, data.featured_image, data.featured_image_alt, data.category, data.tags, data.meta_title, data.meta_description, data.focus_keyword, data.status, publishedAt, req.params.id]
+      `UPDATE blogs SET title = ?, slug = ?, excerpt = ?, content = ?, featured_image = ?, featured_image_alt = ?, category = ?, tags = ?, meta_title = ?, meta_description = ?, focus_keyword = ?, schema_enabled = ?, schema_mode = ?, schema_custom_json = ?, status = ?, published_at = ? WHERE id = ?`,
+      [data.title, data.slug, data.excerpt, data.content, data.featured_image, data.featured_image_alt, data.category, data.tags, data.meta_title, data.meta_description, data.focus_keyword, data.schema_enabled, data.schema_mode, data.schema_custom_json == null ? null : JSON.stringify(data.schema_custom_json), data.status, publishedAt, req.params.id]
     );
     return res.json({ success: true, message: data.status === "published" ? "Article updated and published." : "Draft saved." });
   } catch (error) {

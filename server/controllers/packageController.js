@@ -1,6 +1,7 @@
 const db = require("../config/db");
 const fs = require("fs");
 const path = require("path");
+const { parseSchemaValue, validateSchemaSettings } = require("../utils/schemaSettings");
 
 const parseJson = (value, fallback = []) => {
   if (Array.isArray(value)) return value;
@@ -8,14 +9,28 @@ const parseJson = (value, fallback = []) => {
   try { return typeof value === "string" ? JSON.parse(value) : value; } catch { return fallback; }
 };
 
-const serialize = (row) => ({
-  ...row,
-  itinerary: parseJson(row.itinerary),
-  inclusions: parseJson(row.inclusions),
-  exclusions: parseJson(row.exclusions),
-  gallery: parseJson(row.gallery),
-  is_featured: Boolean(row.is_featured),
-});
+const serialize = (row, includeSchemaSettings = false) => {
+  const packageData = {
+    ...row,
+    itinerary: parseJson(row.itinerary),
+    inclusions: parseJson(row.inclusions),
+    exclusions: parseJson(row.exclusions),
+    gallery: parseJson(row.gallery),
+    is_featured: Boolean(row.is_featured),
+  };
+
+  if (includeSchemaSettings) {
+    packageData.schema_custom_json = parseSchemaValue(row.schema_custom_json);
+    packageData.schema_enabled = row.schema_enabled == null ? 1 : Number(row.schema_enabled);
+    packageData.schema_mode = row.schema_mode || "auto";
+  } else {
+    delete packageData.schema_custom_json;
+    delete packageData.schema_enabled;
+    delete packageData.schema_mode;
+  }
+
+  return packageData;
+};
 const parseInputArray = (value) => {
   if (Array.isArray(value)) return value;
   if (typeof value === "string") {
@@ -35,6 +50,8 @@ function validate(body) {
   if (!title || !slug) return { error: "Title and a valid slug are required." };
   if (["manali", "shimla", "spiti", "kasol"].includes(slug)) return { error: "This package name is reserved for an existing package page. Choose a different name." };
   const status = body.status === "published" ? "published" : "draft";
+  const schemaSettings = validateSchemaSettings(body);
+  if (schemaSettings.error) return { error: schemaSettings.error };
   const price = body.price === "" || body.price == null ? null : Number(body.price);
   if (price !== null && (!Number.isFinite(price) || price < 0)) return { error: "Price must be a valid non-negative number." };
   const list = (v) => parseInputArray(v).map(x => clean(x, 1000)).filter(Boolean).slice(0, 60);
@@ -56,6 +73,7 @@ function validate(body) {
       display_order: Math.max(0, Math.min(9999, Number(body.display_order) || 0)),
       meta_title: clean(body.meta_title, 180),
       meta_description: clean(body.meta_description, 320),
+      ...schemaSettings.data,
     }
   };
 }
@@ -93,14 +111,14 @@ exports.getPublic = async (req, res, next) => {
       "SELECT * FROM tour_packages WHERE slug = ? AND status = 'published' LIMIT 1", [req.params.slug]
     );
     if (!rows[0]) return res.status(404).json({ success: false, message: "Package not found." });
-    res.json({ success: true, package: serialize(rows[0]) });
+    res.json({ success: true, package: serialize(rows[0], true) });
   } catch (error) { next(error); }
 };
 
 exports.listAdmin = async (_req, res, next) => {
   try {
     const [rows] = await db.execute("SELECT * FROM tour_packages ORDER BY updated_at DESC");
-    res.json({ success: true, packages: rows.map(serialize) });
+    res.json({ success: true, packages: rows.map((row) => serialize(row, true)) });
   } catch (error) { next(error); }
 };
 
@@ -117,7 +135,7 @@ exports.create = async (req, res, next) => {
     const [existing] = await db.execute("SELECT id FROM tour_packages WHERE slug = ? LIMIT 1", [data.slug]);
     if (existing.length) return res.status(409).json({ success: false, message: "That URL slug is already in use." });
     const fields = Object.keys(data);
-    const values = fields.map(k => ["itinerary", "inclusions", "exclusions", "gallery"].includes(k) ? JSON.stringify(data[k]) : data[k]);
+    const values = fields.map(k => ["itinerary", "inclusions", "exclusions", "gallery", "schema_custom_json"].includes(k) && data[k] != null ? JSON.stringify(data[k]) : data[k]);
     const [result] = await db.execute(
       `INSERT INTO tour_packages (${fields.join(",")}) VALUES (${fields.map(() => "?").join(",")})`, values
     );
@@ -140,7 +158,7 @@ exports.update = async (req, res, next) => {
     const [duplicate] = await db.execute("SELECT id FROM tour_packages WHERE slug = ? AND id <> ? LIMIT 1", [data.slug, req.params.id]);
     if (duplicate.length) return res.status(409).json({ success: false, message: "That URL slug is already in use." });
     const fields = Object.keys(data);
-    const values = fields.map(k => ["itinerary", "inclusions", "exclusions", "gallery"].includes(k) ? JSON.stringify(data[k]) : data[k]);
+    const values = fields.map(k => ["itinerary", "inclusions", "exclusions", "gallery", "schema_custom_json"].includes(k) && data[k] != null ? JSON.stringify(data[k]) : data[k]);
     await db.execute(
       `UPDATE tour_packages SET ${fields.map(k => `${k} = ?`).join(", ")}, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
       [...values, req.params.id]
