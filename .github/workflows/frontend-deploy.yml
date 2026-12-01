@@ -22,10 +22,6 @@ jobs:
     name: Build Frontend
     runs-on: ubuntu-latest
 
-    # Keep staging noindex; production can be enabled independently at launch.
-    env:
-      VITE_SITE_INDEXABLE: "false"
-
     defaults:
       run:
         working-directory: client
@@ -44,9 +40,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build frontend with pre-launch indexing disabled
+      - name: Build frontend
         env:
           VITE_API_URL: ${{ github.ref == 'refs/heads/main' && 'https://api.nestroamholidays.com' || '' }}
+          VITE_SITE_INDEXABLE: ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
         run: npm run build
 
       - name: Verify build
@@ -60,6 +57,7 @@ jobs:
           test -f dist/about.html
           test -f dist/destinations/manali.html
           test -f dist/tour-packages/spiti.html
+
           if [ "$VITE_SITE_INDEXABLE" = "true" ]; then
             test -f dist/sitemap.xml
             grep -q "Sitemap:" dist/robots.txt
@@ -103,12 +101,22 @@ jobs:
           chmod 600 ~/.ssh/nest_roam_deploy
           ssh-keyscan -p "${{ secrets.CPANEL_PORT }}" "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
 
+      - name: Verify SSH access
+        run: |
+          ssh -i ~/.ssh/nest_roam_deploy \
+            -o BatchMode=yes \
+            -o ConnectTimeout=15 \
+            -p "${{ secrets.CPANEL_PORT }}" \
+            "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
+            'whoami && test -d /home/nestroamholidays/staging.nestroamholidays.com'
+
       - name: Deploy to staging
         run: |
-          set -o pipefail
+          set -euo pipefail
 
           tar -czf - -C dist . | \
           ssh -i ~/.ssh/nest_roam_deploy \
+            -o BatchMode=yes \
             -p "${{ secrets.CPANEL_PORT }}" \
             "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
             'tar -xzf - -C /home/nestroamholidays/staging.nestroamholidays.com'
@@ -138,13 +146,22 @@ jobs:
           chmod 600 ~/.ssh/nest_roam_deploy
           ssh-keyscan -p "${{ secrets.CPANEL_PORT }}" "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
 
+      - name: Verify SSH access
+        run: |
+          ssh -i ~/.ssh/nest_roam_deploy \
+            -o BatchMode=yes \
+            -o ConnectTimeout=15 \
+            -p "${{ secrets.CPANEL_PORT }}" \
+            "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
+            'whoami && test -d /home/nestroamholidays/public_html'
+
       - name: Deploy to production
         run: |
-          set -o pipefail
+          set -euo pipefail
 
           tar -czf - -C dist . | \
           ssh -i ~/.ssh/nest_roam_deploy \
+            -o BatchMode=yes \
             -p "${{ secrets.CPANEL_PORT }}" \
             "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
             'tar -xzf - -C /home/nestroamholidays/public_html'
-            
