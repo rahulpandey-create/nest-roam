@@ -1,3 +1,4 @@
+
 RewriteEngine On
 Options -MultiViews
 DirectoryIndex index.html
@@ -53,6 +54,13 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Do not add a catch-all rewrite to index.html here.
-# Unmatched direct requests must reach Apache's 404 handler above. The ErrorDocument
-# serves /404.html, where React Router renders the supplied NotFound component.
+# React Router: Admin dashboard routes.
+# Handles /admin, /admin/blogs/new, /admin/blogs/2, etc.
+RewriteRule ^admin(/.*)?$ index.html [L]
+
+# React Router: Public blog routes.
+# Handles /blogs and /blogs/:slug.
+RewriteRule ^blogs(/.*)?$ index.html [L]
+
+# Unmatched direct requests reach Apache's custom 404 handler above.
+# Do not add a global catch-all rewrite to index.html.
