@@ -104,7 +104,7 @@ const itinerary = [
 
 const faqs = [
     {
-        question: "What is the best time to visit Dharamshala?",
+        question: "What is best time to visit Dharamshala?",
         answer:
             "March to June is ideal for pleasant weather and outdoor sightseeing. September to November offers crisp air and clear views of the Dhauladhar range, while winter brings a quiet, chilly mountain charm.",
     },
