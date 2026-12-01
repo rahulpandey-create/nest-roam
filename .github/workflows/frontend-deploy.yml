@@ -26,15 +26,11 @@ jobs:
       run:
         working-directory: client
 
-    env:
-      VITE_SITE_INDEXABLE: "true"
-      VITE_API_URL: "https://api.nestroamholidays.com"
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -45,6 +41,9 @@ jobs:
         run: npm ci
 
       - name: Build frontend
+        env:
+          VITE_API_URL: https://api.nestroamholidays.com
+          VITE_SITE_INDEXABLE: "true"
         run: npm run build
 
       - name: Verify build
@@ -74,10 +73,10 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-  deploy-production:
-    name: Deploy to Production
-    needs: build
+  deploy:
+    name: Deploy to cPanel
     runs-on: ubuntu-latest
+    needs: build
 
     environment:
       name: production
@@ -98,22 +97,10 @@ jobs:
           chmod 600 ~/.ssh/nest_roam_deploy
           ssh-keyscan -p "${{ secrets.CPANEL_PORT }}" "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Verify production SSH access
+      - name: Upload frontend files
         run: |
-          ssh -i ~/.ssh/nest_roam_deploy \
-            -p "${{ secrets.CPANEL_PORT }}" \
-            "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
-            'whoami && test -d /home/nestroamholidays/public_html'
-
-      - name: Deploy to production
-        run: |
-          set -euo pipefail
-
           tar -czf - -C dist . | \
           ssh -i ~/.ssh/nest_roam_deploy \
             -p "${{ secrets.CPANEL_PORT }}" \
             "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
             'tar -xzf - -C /home/nestroamholidays/public_html'
-
-      - name: Deployment complete
-        run: echo "Frontend deployed successfully to production."
