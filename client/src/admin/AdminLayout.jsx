@@ -13,7 +13,7 @@ export default function AdminLayout() {
   return <div className="min-h-screen bg-slate-50">
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-        <div><p className="font-bold text-[#1d2d50]">Nestroam Admin</p><p className="text-xs text-slate-500">Website content management</p></div>
+        <div><p className="font-bold text-[#1d2d50]">Nestroam Admin</p><p className="text-xs text-slate-500">Website Content Management</p></div>
         <div className="flex flex-wrap items-center gap-2">
           <nav aria-label="Admin sections" className="flex flex-wrap items-center gap-1">
             <NavLink to="/admin/packages" className={navClass}><MapPinned size={16} /> Packages</NavLink>
