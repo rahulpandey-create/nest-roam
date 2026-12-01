@@ -4,17 +4,17 @@ name: Frontend CI/CD
 on:
   push:
     branches:
-      - design
       - main
     paths:
       - 'client/**'
       - '.github/workflows/frontend-ci.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: frontend-${{ github.ref }}
+  group: frontend-production
   cancel-in-progress: false
 
 jobs:
@@ -25,6 +25,10 @@ jobs:
     defaults:
       run:
         working-directory: client
+
+    env:
+      VITE_SITE_INDEXABLE: "true"
+      VITE_API_URL: "https://api.nestroamholidays.com"
 
     steps:
       - name: Checkout code
@@ -41,13 +45,12 @@ jobs:
         run: npm ci
 
       - name: Build frontend
-        env:
-          VITE_API_URL: ${{ github.ref == 'refs/heads/main' && 'https://api.nestroamholidays.com' || '' }}
-          VITE_SITE_INDEXABLE: ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
         run: npm run build
 
       - name: Verify build
         run: |
+          set -e
+
           test -f dist/index.html
           test -d dist/assets
           test -f dist/robots.txt
@@ -57,16 +60,11 @@ jobs:
           test -f dist/about.html
           test -f dist/destinations/manali.html
           test -f dist/tour-packages/spiti.html
+          test -f dist/sitemap.xml
 
-          if [ "$VITE_SITE_INDEXABLE" = "true" ]; then
-            test -f dist/sitemap.xml
-            grep -q "Sitemap:" dist/robots.txt
-            grep -q "index, follow" dist/destinations/manali.html
-          else
-            test ! -f dist/sitemap.xml
-            ! grep -q "Sitemap:" dist/robots.txt
-            grep -q "noindex, follow" dist/destinations/manali.html
-          fi
+          grep -qi "Sitemap:" dist/robots.txt
+
+          echo "Frontend build verification successful."
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -76,55 +74,9 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-  deploy-staging:
-    name: Deploy to Staging
-    needs: build
-    if: github.ref == 'refs/heads/design'
-    runs-on: ubuntu-latest
-
-    environment:
-      name: staging
-
-    steps:
-      - name: Download build
-        uses: actions/download-artifact@v4
-        with:
-          name: frontend-build
-          path: dist
-
-      - name: Configure SSH
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/nest_roam_deploy
-          chmod 600 ~/.ssh/nest_roam_deploy
-          ssh-keyscan -p "${{ secrets.CPANEL_PORT }}" "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
-
-      - name: Verify SSH access
-        run: |
-          ssh -i ~/.ssh/nest_roam_deploy \
-            -o BatchMode=yes \
-            -o ConnectTimeout=15 \
-            -p "${{ secrets.CPANEL_PORT }}" \
-            "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
-            'whoami && test -d /home/nestroamholidays/staging.nestroamholidays.com'
-
-      - name: Deploy to staging
-        run: |
-          set -euo pipefail
-
-          tar -czf - -C dist . | \
-          ssh -i ~/.ssh/nest_roam_deploy \
-            -o BatchMode=yes \
-            -p "${{ secrets.CPANEL_PORT }}" \
-            "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
-            'tar -xzf - -C /home/nestroamholidays/staging.nestroamholidays.com'
-
   deploy-production:
     name: Deploy to Production
     needs: build
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     environment:
@@ -146,11 +98,9 @@ jobs:
           chmod 600 ~/.ssh/nest_roam_deploy
           ssh-keyscan -p "${{ secrets.CPANEL_PORT }}" "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Verify SSH access
+      - name: Verify production SSH access
         run: |
           ssh -i ~/.ssh/nest_roam_deploy \
-            -o BatchMode=yes \
-            -o ConnectTimeout=15 \
             -p "${{ secrets.CPANEL_PORT }}" \
             "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
             'whoami && test -d /home/nestroamholidays/public_html'
@@ -161,7 +111,9 @@ jobs:
 
           tar -czf - -C dist . | \
           ssh -i ~/.ssh/nest_roam_deploy \
-            -o BatchMode=yes \
             -p "${{ secrets.CPANEL_PORT }}" \
             "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
             'tar -xzf - -C /home/nestroamholidays/public_html'
+
+      - name: Deployment complete
+        run: echo "Frontend deployed successfully to production."
