@@ -428,7 +428,7 @@ export default function Dharamshala() {
                             Your 3-day Dharamshala escape
                         </h2>
                         <p className="text-[16px] leading-[1.55] text-[#ffffff] font-normal max-w-[650px] mx-auto mt-3 md:mt-4">
-                            A suggested itinerary to make the most of your Kangra Valley getaway.
+                            A suggested itinerary to make the most out of your Kangra Valley getaway.
                         </p>
                     </div>
 
