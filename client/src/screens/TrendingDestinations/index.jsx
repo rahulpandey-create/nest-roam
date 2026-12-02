@@ -146,7 +146,7 @@ const TrendingDestinations = ({ asPage = false }) => {
 
           {/* Destination Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-            {destinations.map((destination) => (
+            {(asPage ? destinations : destinations.slice(0, 4)).map((destination) => (
               <Link
                 to={destination.link}
                 key={destination.name}
