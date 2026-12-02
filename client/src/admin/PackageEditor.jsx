@@ -374,7 +374,10 @@ export default function PackageEditor() {
             className="mt-2 block w-full rounded-xl border border-slate-300 p-3 font-normal"
           />
           <span className="mt-1 block text-xs font-normal text-slate-500">
-            Use one clear JPG, PNG, WEBP or AVIF photo. Maximum 1 MB.
+            Choose one clear photo to showcase this package on the website. Accepts JPG, PNG, WEBP, or AVIF up to 1 MB
+          </span>
+          <span className="mt-1 block text-xs font-normal text-slate-500">
+            We recommend WEBP for faster loading.
           </span>
 
           {(cover || form.cover_image) && (
