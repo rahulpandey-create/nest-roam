@@ -80,7 +80,7 @@ function validate(body) {
   const tags = parseTags(body.tags);
   const metaTitle = clean(body.meta_title || title, 180);
   const metaDescription = clean(body.meta_description || excerpt, 320);
-  const focusKeyword = clean(body.focus_keyword, 180);
+  const focusKeyword = clean(body.focus_keyword || title.toLowerCase(), 180);
   const schemaSettings = validateSchemaSettings(body);
   if (schemaSettings.error) return { error: schemaSettings.error };
 

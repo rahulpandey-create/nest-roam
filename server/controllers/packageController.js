@@ -71,8 +71,9 @@ function validate(body) {
       gallery: list(body.gallery), status,
       is_featured: [true, "true", "1", 1].includes(body.is_featured) ? 1 : 0,
       display_order: Math.max(0, Math.min(9999, Number(body.display_order) || 0)),
-      meta_title: clean(body.meta_title, 180),
-      meta_description: clean(body.meta_description, 320),
+      meta_title: clean(body.meta_title || `${title} | Nestroam Holidays`, 180),
+      meta_description: clean(body.meta_description || body.short_description || body.description, 320),
+      focus_keyword: clean(body.focus_keyword || `${clean(body.destination, 180) || title} tour package`, 180),
       ...schemaSettings.data,
     }
   };

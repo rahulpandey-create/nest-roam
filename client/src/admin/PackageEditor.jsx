@@ -21,6 +21,7 @@ const empty = {
   display_order: 0,
   meta_title: "",
   meta_description: "",
+  focus_keyword: "",
   schema_enabled: true,
   schema_mode: "auto",
   schema_custom_json: "",
@@ -147,8 +148,9 @@ export default function PackageEditor() {
         .map((value) => value.trim())
         .filter(Boolean),
       gallery: [],
-      meta_title: form.meta_title || form.title,
+      meta_title: form.meta_title || `${form.title} | Nestroam Holidays`,
       meta_description: form.meta_description || form.short_description,
+      focus_keyword: form.focus_keyword || `${form.destination || form.title} tour package`,
     };
 
     if (payload.schema_enabled && payload.schema_mode === "custom") {
@@ -496,6 +498,17 @@ export default function PackageEditor() {
                   className="mt-2 w-full rounded-xl border p-3 font-normal"
                 />
               </label>
+              <Field
+                label="Focus keyword (auto-suggested)"
+                name="focus_keyword"
+                value={form.focus_keyword || ""}
+                onChange={change}
+                maxLength={180}
+                placeholder={form.destination ? `${form.destination} tour package` : `${form.title || "Destination"} tour package`}
+              />
+              <p className="text-xs text-slate-500">
+                Automatically generated from the destination and package title when left blank. You can edit it if needed.
+              </p>
             </div>
           </div>
         )}

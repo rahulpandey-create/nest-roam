@@ -14,9 +14,10 @@ const Navbar = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { pathname } = useLocation();
 
-  const isPackagePage = /^\/tour-packages\/[^/]+\/?$/.test(pathname);
-  const isBlogArticlePage = /^\/blogs\/[^/]+\/?$/.test(pathname);
-  const isOverlayPage = isPackagePage || isBlogArticlePage;
+const isPackagePage = /^\/tour-packages\/[^/]+\/?$/.test(pathname);
+const isBlogArticlePage = /^\/blogs\/[^/]+\/?$/.test(pathname);
+const isBlogLandingPage = pathname === "/blogs" || pathname === "/blogs/";
+const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
 
   // Keep desktop links white on pages where the navbar overlays a hero image.
   // Mobile links remain dark inside the light mobile menu.

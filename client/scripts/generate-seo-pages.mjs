@@ -12,6 +12,13 @@ const seoConfig = JSON.parse(
 );
 const buildEnv = loadEnv("production", projectDirectory, "");
 
+const routesWithoutFocusKeyword = Object.entries(seoConfig.routes)
+  .filter(([, page]) => !String(page.focusKeyword || "").trim())
+  .map(([route]) => route);
+if (routesWithoutFocusKeyword.length) {
+  throw new Error(`Missing focus keywords for SEO routes: ${routesWithoutFocusKeyword.join(", ")}`);
+}
+
 const template = await readFile(path.join(distDirectory, "index.html"), "utf8");
 const indexabilitySetting = process.env.VITE_SITE_INDEXABLE ?? buildEnv.VITE_SITE_INDEXABLE;
 const siteIndexable = indexabilitySetting !== "false";
@@ -38,6 +45,12 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
 }[character]));
 
 const absoluteUrl = (route) => `${site.url}${route === "/" ? "/" : route}`;
+
+function buildPrerenderedBody(page) {
+  const heading = page.h1 || page.title.split("|")[0].trim();
+  const intro = `${page.focusKeyword}. ${page.description}`;
+  return `<main data-seo-prerendered="true" aria-label="${escapeHtml(heading)}"><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(intro)}</p><a href="/contact">Plan your Himachal trip with Nestroam Holidays</a></main>`;
+}
 
 function buildSeoHead(route, page) {
   const canonical = absoluteUrl(route);
@@ -76,7 +89,14 @@ if (!marker.test(template)) {
 }
 
 for (const [route, page] of Object.entries(seoConfig.routes)) {
-  const output = template.replace(marker, `<!-- SEO_HEAD_START -->\n    ${buildSeoHead(route, page)}\n    <!-- SEO_HEAD_END -->`);
+  let output = template.replace(marker, `<!-- SEO_HEAD_START -->\n    ${buildSeoHead(route, page)}\n    <!-- SEO_HEAD_END -->`);
+  // Provide HTML-first heading and introductory copy to crawlers that do not
+  // execute the React bundle. React createRoot replaces this shell with the
+  // full interactive page when the application starts.
+  output = output.replace(
+    '<div id="root"></div>',
+    `<div id="root">${buildPrerenderedBody(page)}</div>`,
+  );
   const relativeOutput = route === "/" ? "index.html" : `${route.slice(1)}.html`;
   const outputPath = path.join(distDirectory, relativeOutput);
   await mkdir(path.dirname(outputPath), { recursive: true });
@@ -137,5 +157,6 @@ try {
 await writeFile(path.join(distDirectory, ".htaccess"), deploymentHtaccess, "utf8");
 
 console.log(`Generated ${Object.keys(seoConfig.routes).length} SEO route documents, robots.txt and .htaccess.`);
+console.log("Validated focus keywords for every configured SEO route.");
 console.log(`Sitemap: ${siteIndexable ? "generated" : "deferred until indexing is enabled"}.`);
 console.log(`Indexing mode: ${siteIndexable ? "index, follow" : "noindex, follow"}.`);

@@ -1,23 +1,61 @@
-Options -MultiViews
 RewriteEngine On
-RewriteBase /
+Options -MultiViews
 DirectoryIndex index.html
 
-# Redirect direct .html requests to their clean canonical URL. Internal rewrites
-# below keep the original request URI, so this does not create a redirect loop.
-RewriteCond %{THE_REQUEST} \s/+(.+?)\.html(?:[\s?]) [NC]
-RewriteRule ^(.+)\.html$ /$1 [R=301,L,NE]
+# Return the React-based custom 404 document with an actual HTTP 404 status.
+# 404.html is created by the frontend post-build SEO generation script.
+ErrorDocument 404 /404.html
 
-# Serve actual static files (bundled assets, images, robots.txt, sitemap.xml).
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule ^ - [L]
+# BEGIN cPanel-generated php ini directives - retain these hosting settings.
+<IfModule php8_module>
+    php_value error_log "/home/nestroamholidays/logs/php.error.log"
+    php_flag log_errors On
+</IfModule>
+<IfModule lsapi_module>
+    php_value error_log "/home/nestroamholidays/logs/php.error.log"
+    php_flag log_errors On
+</IfModule>
+# END cPanel-generated php ini directives
 
-# Generated SEO pages are named <route>.html. Check this before the directory
-# rule because routes such as /destinations also have child-page directories.
-RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
+# Canonical host: HTTPS + non-www.
+RewriteCond %{HTTP_HOST} !^nestroamholidays\.com$ [NC]
+RewriteRule ^ https://nestroamholidays.com%{REQUEST_URI} [R=301,L]
 
-# Leave real asset directories alone; all remaining routes go through React.
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-SSL} !on [NC]
+RewriteRule ^ https://nestroamholidays.com%{REQUEST_URI} [R=301,L]
+
+# Normalize trailing slashes on public content routes.
+RewriteRule ^(destinations|tour-packages)/$ https://nestroamholidays.com/$1 [R=301,L,NC]
+RewriteRule ^(destinations|tour-packages)/(manali|shimla|kasol|spiti|dharamshala|mcleod-ganj)/$ https://nestroamholidays.com/$1/$2 [R=301,L,NC]
+RewriteRule ^(adventure|about|contact|blogs)/$ https://nestroamholidays.com/$1 [R=301,L,NC]
+
+# Legacy routes: permanently redirect to the current lowercase URLs.
+RewriteRule ^AdventurePage/?$ https://nestroamholidays.com/adventure [R=301,L,NC]
+RewriteRule ^adventures/?$ https://nestroamholidays.com/adventure [R=301,L,NC]
+RewriteRule ^Contact/?$ https://nestroamholidays.com/contact [R=301,L,NC]
+RewriteRule ^TourPackagesPage/ManaliPackage/?$ https://nestroamholidays.com/tour-packages/manali [R=301,L,NC]
+RewriteRule ^TourPackagesPage/ShimlaPackage/?$ https://nestroamholidays.com/tour-packages/shimla [R=301,L,NC]
+RewriteRule ^TourPackagesPage/KasolPackage/?$ https://nestroamholidays.com/tour-packages/kasol [R=301,L,NC]
+RewriteRule ^TourPackagesPage/SpitiPackage/?$ https://nestroamholidays.com/tour-packages/spiti [R=301,L,NC]
+RewriteRule ^TourPackagesPage/?$ https://nestroamholidays.com/tour-packages [R=301,L,NC]
+
+# Serve the generated route-specific HTML before React Router fallbacks.
+RewriteRule ^destinations/?$ destinations.html [L]
+RewriteRule ^destinations/(manali|shimla|kasol|spiti|dharamshala|mcleod-ganj)/?$ destinations/$1.html [L,NC]
+RewriteRule ^tour-packages/?$ tour-packages.html [L]
+RewriteRule ^tour-packages/(manali|shimla|kasol|spiti)/?$ tour-packages/$1.html [L,NC]
+RewriteRule ^(adventure|about|contact|blogs)/?$ $1.html [L,NC]
+
+# Existing files and directories are served normally.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-RewriteRule ^ index.html [L]
+
+# React Router: admin dashboard routes.
+RewriteRule ^admin(/.*)?$ index.html [L]
+
+# React Router: individual blog articles.
+RewriteRule ^blogs/[^/]+/?$ index.html [L]
+
+# No global SPA fallback: unknown URLs must return the real custom 404.

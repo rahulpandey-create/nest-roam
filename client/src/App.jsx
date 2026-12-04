@@ -120,8 +120,6 @@ export function AppContent() {
           <Route path="spiti" element={<Spiti />} />
           <Route path="mcleod-ganj" element={<McleodGanj />} />
           <Route path="dharamshala" element={<Dharamshala />} />
-          <Route path="mcleod-ganj" element={<Navigate to="/destinations/mcleod-ganj" replace />} />
-          <Route path="dharamshala" element={<Navigate to="/destinations/dharamshala" replace />} />
         </Route>
 
         {/* Tour packages: /tour-packages/:packageSlug */}

@@ -58,11 +58,27 @@ jobs:
           test -f dist/404.html
           test -f dist/contact.html
           test -f dist/about.html
+          test -f dist/destinations.html
           test -f dist/destinations/manali.html
+          test -f dist/destinations/shimla.html
+          test -f dist/destinations/kasol.html
+          test -f dist/destinations/spiti.html
+          test -f dist/destinations/dharamshala.html
+          test -f dist/destinations/mcleod-ganj.html
+          test -f dist/tour-packages.html
+          test -f dist/tour-packages/manali.html
+          test -f dist/tour-packages/shimla.html
+          test -f dist/tour-packages/kasol.html
           test -f dist/tour-packages/spiti.html
+          test -f dist/adventure.html
+          test -f dist/about.html
+          test -f dist/contact.html
+          test -f dist/blogs.html
           test -f dist/sitemap.xml
 
           grep -qi "Sitemap:" dist/robots.txt
+          grep -q 'canonical" href="https://nestroamholidays.com/blogs"' dist/blogs.html
+          test "$(grep -o '<loc>' dist/sitemap.xml | wc -l)" -eq 17
 
           echo "Frontend build verification successful."
 

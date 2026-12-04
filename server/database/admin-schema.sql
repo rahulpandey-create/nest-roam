@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS tour_packages (
   display_order INT NOT NULL DEFAULT 0,
   meta_title VARCHAR(180) NULL,
   meta_description VARCHAR(320) NULL,
+  focus_keyword VARCHAR(180) NULL,
   schema_enabled TINYINT(1) NOT NULL DEFAULT 1,
   schema_mode VARCHAR(10) NOT NULL DEFAULT 'auto',
   schema_custom_json JSON NULL,

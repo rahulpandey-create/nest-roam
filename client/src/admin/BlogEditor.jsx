@@ -143,7 +143,14 @@ export default function BlogEditor() {
     }
 
     setSaving(true);
-    const payload = { ...form, status: nextStatus, slug: slugify(form.slug || form.title) };
+    const payload = {
+      ...form,
+      status: nextStatus,
+      slug: slugify(form.slug || form.title),
+      meta_title: form.meta_title?.trim() || `${form.title.trim()} | Nestroam Holidays`,
+      meta_description: form.meta_description?.trim() || form.excerpt.trim(),
+      focus_keyword: form.focus_keyword?.trim() || form.title.trim().toLowerCase(),
+    };
     try {
       const response = await adminRequest(edit ? `/api/blogs/admin/${id}` : "/api/blogs/admin", {
         method: edit ? "PUT" : "POST",
@@ -207,7 +214,7 @@ export default function BlogEditor() {
         <div><h2 className="text-xl font-bold text-slate-900">SEO settings & search preview</h2><p className="mt-1 text-sm text-slate-500">These fields help search engines and social networks understand the article.</p></div>
         <Field label="SEO meta title" name="meta_title" value={form.meta_title} onChange={(event) => update("meta_title", event.target.value)} placeholder={form.title || "Article title for search engines"} maxLength={180} help={`${(form.meta_title || form.title).length}/180 characters. Leave blank to use the article title.`} />
         <Field label="SEO meta description" name="meta_description" value={form.meta_description} onChange={(event) => update("meta_description", event.target.value)} placeholder={form.excerpt || "Write a concise search description"} maxLength={320} rows={3} help={`${(form.meta_description || form.excerpt).length}/320 characters. Leave blank to use the excerpt.`} />
-        <Field label="Focus keyword" name="focus_keyword" value={form.focus_keyword} onChange={(event) => update("focus_keyword", event.target.value)} placeholder="e.g. places to visit in Himachal" help="Editorial reference only; this is not a Google ranking field." />
+        <Field label="Focus keyword" name="focus_keyword" value={form.focus_keyword} onChange={(event) => update("focus_keyword", event.target.value)} placeholder="e.g. places to visit in Himachal" help="Auto-filled from the article title when left blank. Edit it to target a more specific search phrase. This is an editorial field, not a Google meta tag." />
         <div className="rounded-2xl border border-slate-200 bg-[#fbfaf7] p-5">
           <div className="mb-3 flex items-center justify-between"><p className="text-xs font-bold uppercase tracking-wider text-slate-500">Google search preview</p><span className="text-xs text-slate-400">Illustrative preview</span></div>
           <p className="text-xs text-[#47723a]">nestroamholidays.com › blogs › {form.slug || "article-slug"}</p>
