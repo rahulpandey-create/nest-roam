@@ -4,6 +4,7 @@ const auth = require("../middleware/adminAuth");
 const upload = require("../middleware/packageUpload");
 
 router.get("/", controller.listPublic);
+router.get("/sitemap.xml", controller.sitemap);
 router.get("/:slug", controller.getPublic);
 router.get("/admin/all", auth, controller.listAdmin);
 router.post("/admin", auth, upload.single("cover"), controller.create);

@@ -185,3 +185,33 @@ exports.remove = async (req, res, next) => {
     res.json({ success: true, message: "Package deleted." });
   } catch (error) { next(error); }
 };
+exports.sitemap = async (_req, res, next) => {
+  try {
+    const [rows] = await db.execute(
+      `SELECT slug, updated_at
+       FROM tour_packages
+       WHERE status = 'published'
+       ORDER BY updated_at DESC`
+    );
+
+    const urls = rows.map((row) => {
+      const lastmod = row.updated_at
+        ? new Date(row.updated_at).toISOString()
+        : null;
+
+      return `<url>
+        <loc>https://nestroamholidays.com/tour-packages/${row.slug}</loc>
+        ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}
+      </url>`;
+    }).join("");
+
+    res.type("application/xml").send(
+      `<?xml version="1.0" encoding="UTF-8"?>
+      <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        ${urls}
+      </urlset>`
+    );
+  } catch (error) {
+    next(error);
+  }
+};
