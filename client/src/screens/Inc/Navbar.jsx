@@ -6,18 +6,20 @@ import whatsapp from "../../assets/whatsapp.svg";
 import arrowright from "../../assets/arrowright.svg";
 
 import TravelEnquiryForm from "../components/TravelEnquiryForm";
+import { destinations } from "../../data/destinations";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDestinationOpen, setIsDestinationOpen] = useState(false);
+  const [openDestinationSlug, setOpenDestinationSlug] = useState(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { pathname } = useLocation();
 
-const isPackagePage = /^\/tour-packages\/[^/]+\/?$/.test(pathname);
-const isBlogArticlePage = /^\/blogs\/[^/]+\/?$/.test(pathname);
-const isBlogLandingPage = pathname === "/blogs" || pathname === "/blogs/";
-const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
+  const isPackagePage = /^\/tour-packages\/[^/]+\/?$/.test(pathname);
+  const isBlogArticlePage = /^\/blogs\/[^/]+\/?$/.test(pathname);
+  const isBlogLandingPage = pathname === "/blogs" || pathname === "/blogs/";
+  const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
 
   // Keep desktop links white on pages where the navbar overlays a hero image.
   // Mobile links remain dark inside the light mobile menu.
@@ -42,6 +44,7 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
   const closeMenu = () => {
     setIsMenuOpen(false);
     setIsDestinationOpen(false);
+    setOpenDestinationSlug(null);
   };
 
   const handleContact = async (e) => {
@@ -113,38 +116,27 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
       setIsSubmitting(false);
     }
   };
-
-  const destinations = [
-    { name: "Manali", link: "/destinations/manali" },
-    { name: "Shimla", link: "/destinations/shimla" },
-    { name: "Kasol", link: "/destinations/kasol" },
-    { name: "Spiti", link: "/destinations/spiti" },
-    { name: "Mcleod Ganj", link: "/destinations/mcleod-ganj" },
-    { name: "Dharamshala", link: "/destinations/dharamshala" },
-  ];
-
   return (
     <>
       <header
         style={
           isOverlayPage
             ? {
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                zIndex: 1000,
-              }
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              zIndex: 1000,
+            }
             : undefined
         }
       >
         <nav>
           <div
-            className={`max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 gap-3 sm:gap-3 ${
-              isOverlayPage
-                ? "bg-transparent"
-                : "bg-[#f8f8f8] sm:bg-transparent"
-            }`}
+            className={`max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 gap-3 sm:gap-3 ${isOverlayPage
+              ? "bg-transparent"
+              : "bg-[#f8f8f8] sm:bg-transparent"
+              }`}
           >
             {/* Logo */}
             <Link to="/" className="flex items-center mr-auto">
@@ -214,9 +206,8 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
             {/* Navigation Menu */}
             <div
               id="navbar-sticky"
-              className={`w-full md:flex md:w-auto md:order-1 ${
-                isMenuOpen ? "block" : "hidden"
-              }`}
+              className={`w-full md:flex md:w-auto md:order-1 ${isMenuOpen ? "block" : "hidden"
+                }`}
             >
               <ul className="flex flex-col items-center p-4 md:p-0 mt-4 font-normal md:flex-row md:space-x-6 md:mt-0 bg-[#eaeaea] md:bg-transparent rounded-[20px]">
                 {/* Home */}
@@ -241,20 +232,23 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                   onMouseLeave={() => {
                     if (window.innerWidth >= 768) {
                       setIsDestinationOpen(false);
+                      setOpenDestinationSlug(null);
                     }
                   }}
                 >
                   <button
                     type="button"
-                    onClick={() => setIsDestinationOpen(!isDestinationOpen)}
+                    onClick={() => {
+                      setIsDestinationOpen((open) => !open);
+                      setOpenDestinationSlug(null);
+                    }}
                     className={`${navLinkColor} flex items-center justify-between gap-2 py-3 md:py-2 w-full hover:text-[#e0ff98] duration-200`}
                     aria-expanded={isDestinationOpen}
                   >
                     Destinations
                     <svg
-                      className={`w-4 h-4 transition-transform duration-300 ${
-                        isDestinationOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 transition-transform duration-300 ${isDestinationOpen ? "rotate-180" : ""
+                        }`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -268,11 +262,10 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                     </svg>
                   </button>
 
-                  {/* Dropdown Items */}
+                  {/* State and sub-destination menu */}
                   <div
-                    className={`md:absolute md:top-full md:left-0 md:pt-3 z-50 w-full md:w-[220px] ${
-                      isDestinationOpen ? "block" : "hidden"
-                    }`}
+                    className={`md:absolute md:top-full md:left-0 md:pt-3 z-50 w-full md:w-[250px] ${isDestinationOpen ? "block" : "hidden"
+                      }`}
                   >
                     <ul className="bg-white rounded-xl shadow-xl p-3 space-y-1">
                       <li>
@@ -284,17 +277,96 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                           All Destinations
                         </Link>
                       </li>
-                      {destinations.map((destination) => (
-                        <li key={destination.name}>
-                          <Link
-                            to={destination.link}
-                            onClick={closeMenu}
-                            className="bg-gray-100 block px-4 py-3 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
+
+                      {destinations.map((destination) => {
+                        const subDestinations = destination.subDestinations ?? [];
+                        const hasSubDestinations = subDestinations.length > 0;
+                        const isSubMenuOpen = openDestinationSlug === destination.slug;
+
+                        return (
+                          <li
+                            key={destination.slug}
+                            className={hasSubDestinations ? "relative" : ""}
+                            onMouseEnter={() => {
+                              if (hasSubDestinations && window.innerWidth >= 768) {
+                                setOpenDestinationSlug(destination.slug);
+                              }
+                            }}
+                            onMouseLeave={() => {
+                              if (hasSubDestinations && window.innerWidth >= 768) {
+                                setOpenDestinationSlug(null);
+                              }
+                            }}
                           >
-                            {destination.name}
-                          </Link>
-                        </li>
-                      ))}
+                            {hasSubDestinations ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOpenDestinationSlug((current) =>
+                                      current === destination.slug ? null : destination.slug
+                                    )
+                                  }
+                                  className="w-full flex items-center justify-between gap-3 bg-gray-100 px-4 py-3 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
+                                  aria-expanded={isSubMenuOpen}
+                                >
+                                  <span>{destination.name}</span>
+                                  <svg
+                                    className={`w-4 h-4 transition-transform duration-200 ${isSubMenuOpen ? "rotate-180 md:-rotate-90" : "md:-rotate-90"
+                                      }`}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth="2"
+                                      d="M19 9l-7 7-7-7"
+                                    />
+                                  </svg>
+                                </button>
+
+                                <ul
+                                  className={`${isSubMenuOpen ? "block" : "hidden"} md:absolute md:left-full md:top-0 md:w-[225px] md:z-[60] bg-white rounded-xl shadow-xl p-3 space-y-1`}
+                                >
+                                  {subDestinations.map((subDestination) => (
+                                    <li key={subDestination.slug}>
+                                      <Link
+                                        to={subDestination.link}
+                                        onClick={closeMenu}
+                                        className="bg-gray-100 block px-4 py-3 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
+                                      >
+                                        {subDestination.name}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </>
+                            ) : (
+                              <div
+                                aria-disabled="true"
+                                title="More destinations coming soon"
+                                className="flex items-center justify-between gap-3 bg-gray-50 px-4 py-3 rounded-lg text-[#78808D] cursor-not-allowed select-none"
+                              >
+                                <span>{destination.name}</span>
+                                <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] font-medium text-[#B8A65F]">
+                                  <svg
+                                    className="w-[11px] h-[11px] opacity-80"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M12 1.2 14.2 6.1 19.3 3.6 18 8.1 23 10.1 18.6 12.7 22.4 16.6 17.6 17.1 17.8 22.2 13.3 19.5 10.2 23 8.4 18.2 3.3 19 5.1 14.3 1 12 5.1 9.1 3.4 4.4 8.5 5.6 10 1.3Z" />
+                                  </svg>
+                                  <span>Coming soon</span>
+                                </span>
+                              </div>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 </li>
