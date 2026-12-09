@@ -159,7 +159,7 @@ export default function Banner() {
         <div className="grid grid-cols-1 xl:grid-cols-2 max-w-[1280px] w-full flex flex-wrap items-center justify-between mx-auto p-0 md:p-4">
 
           {/* Left Content */}
-          <div className="mt-[150px] md:mt-24 grid">
+          <div className="mt-[80px] md:mt-0 lg:mt-0 xl:mt-24 grid">
             {SLIDES.map((s, i) => (
               <div
                 key={s.title}

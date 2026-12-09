@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -12,16 +13,16 @@ const Navbar = () => {
   const [isDestinationOpen, setIsDestinationOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const { pathname } = useLocation();
 
-const isPackagePage = /^\/tour-packages\/[^/]+\/?$/.test(pathname);
-const isBlogArticlePage = /^\/blogs\/[^/]+\/?$/.test(pathname);
-const isBlogLandingPage = pathname === "/blogs" || pathname === "/blogs/";
-const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
+  const isPackagePage = /^\/tour-packages\/[^/]+\/?$/.test(pathname);
+  const isBlogArticlePage = /^\/blogs\/[^/]+\/?$/.test(pathname);
+  const isBlogLandingPage = pathname === "/blogs" || pathname === "/blogs/";
+  const isOverlayPage =
+    isPackagePage || isBlogArticlePage || isBlogLandingPage;
 
-  // Keep desktop links white on pages where the navbar overlays a hero image.
-  // Mobile links remain dark inside the light mobile menu.
-  const navLinkColor = "text-[#1a2a4c] sm:text-white";
+  const navLinkColor = "text-[#1a2a4c] xl:text-white";
   const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 
   const [status, setStatus] = useState({
@@ -140,10 +141,10 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
       >
         <nav>
           <div
-            className={`max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 gap-3 sm:gap-3 ${
+            className={`max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 gap-3 ${
               isOverlayPage
                 ? "bg-transparent"
-                : "bg-[#f8f8f8] sm:bg-transparent"
+                : "bg-[#f8f8f8] xl:bg-transparent"
             }`}
           >
             {/* Logo */}
@@ -154,17 +155,18 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                 width={238}
                 height={236}
                 decoding="async"
-                className="w-[100px] sm:w-[118px] h-auto"
+                className="w-[100px] xl:w-[118px] lg:w-[118px] h-auto"
               />
             </Link>
 
             {/* Right Buttons */}
-            <div className="flex items-center gap-3 md:order-2">
+            <div className="flex items-center gap-3 xl:order-2">
+
               {/* Book Now */}
               <button
                 type="button"
                 onClick={() => setIsBookingOpen(true)}
-                className="bg-[#1A2A4C] md:bg-[#1a2a4c59] text-white py-2 pl-6 pr-4 rounded-[100px] flex items-center gap-2 cursor-pointer border border-white hover:bg-[#8DB828] hover:text-[#fff] transition-all duration-300 hover:border-[#8DB828]"
+                className="bg-[#1A2A4C] xl:bg-[#1a2a4c59] text-white py-2 pl-6 pr-4 rounded-[100px] flex items-center gap-2 cursor-pointer border border-white hover:bg-[#8DB828] hover:text-[#fff] transition-all duration-300 hover:border-[#8DB828]"
               >
                 Book Now
                 <img src={arrowright} alt="" />
@@ -174,7 +176,7 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
               <button
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="inline-flex items-center justify-center w-10 h-10 text-[#1a2a4c] rounded-lg md:hidden hover:bg-white/10 focus:outline-none border"
+                className="inline-flex items-center justify-center w-10 h-10 text-[#1a2a4c] rounded-lg xl:hidden hover:bg-white/10 focus:outline-none border"
                 aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                 aria-controls="navbar-sticky"
                 aria-expanded={isMenuOpen}
@@ -214,17 +216,18 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
             {/* Navigation Menu */}
             <div
               id="navbar-sticky"
-              className={`w-full md:flex md:w-auto md:order-1 ${
+              className={`w-full xl:flex xl:w-auto xl:order-1 ${
                 isMenuOpen ? "block" : "hidden"
               }`}
             >
-              <ul className="flex flex-col items-center p-4 md:p-0 mt-4 font-normal md:flex-row md:space-x-6 md:mt-0 bg-[#eaeaea] md:bg-transparent rounded-[20px]">
+              <ul className="flex flex-col items-center p-4 xl:p-0 mt-4 font-normal xl:flex-row xl:space-x-6 xl:mt-0 bg-[#eaeaea] xl:bg-transparent rounded-[20px]">
+
                 {/* Home */}
-                <li className="w-full md:w-auto">
+                <li className="w-full xl:w-auto">
                   <Link
                     to="/"
                     onClick={closeMenu}
-                    className={`${navLinkColor} block py-3 md:py-2 hover:text-[#e0ff98] duration-200`}
+                    className={`${navLinkColor} block py-3 xl:py-2 hover:text-[#e0ff98] duration-200`}
                   >
                     Home
                   </Link>
@@ -232,14 +235,14 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
 
                 {/* Destinations Dropdown */}
                 <li
-                  className="relative w-full md:w-auto"
+                  className="relative w-full xl:w-auto"
                   onMouseEnter={() => {
-                    if (window.innerWidth >= 768) {
+                    if (window.innerWidth >= 1280) {
                       setIsDestinationOpen(true);
                     }
                   }}
                   onMouseLeave={() => {
-                    if (window.innerWidth >= 768) {
+                    if (window.innerWidth >= 1280) {
                       setIsDestinationOpen(false);
                     }
                   }}
@@ -247,10 +250,11 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                   <button
                     type="button"
                     onClick={() => setIsDestinationOpen(!isDestinationOpen)}
-                    className={`${navLinkColor} flex items-center justify-between gap-2 py-3 md:py-2 w-full hover:text-[#e0ff98] duration-200`}
+                    className={`${navLinkColor} flex items-center justify-between gap-2 py-3 xl:py-2 w-full hover:text-[#e0ff98] duration-200`}
                     aria-expanded={isDestinationOpen}
                   >
                     Destinations
+
                     <svg
                       className={`w-4 h-4 transition-transform duration-300 ${
                         isDestinationOpen ? "rotate-180" : ""
@@ -270,7 +274,7 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
 
                   {/* Dropdown Items */}
                   <div
-                    className={`md:absolute md:top-full md:left-0 md:pt-3 z-50 w-full md:w-[220px] ${
+                    className={`xl:absolute xl:top-full xl:left-0 xl:pt-3 z-50 w-full xl:w-[220px] ${
                       isDestinationOpen ? "block" : "hidden"
                     }`}
                   >
@@ -284,6 +288,7 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                           All Destinations
                         </Link>
                       </li>
+
                       {destinations.map((destination) => (
                         <li key={destination.name}>
                           <Link
@@ -300,75 +305,78 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                 </li>
 
                 {/* Tour Package */}
-                <li className="w-full md:w-auto">
+                <li className="w-full xl:w-auto">
                   <Link
                     to="/tour-packages"
                     onClick={closeMenu}
-                    className={`${navLinkColor} block py-3 md:py-2 hover:text-[#e0ff98] duration-200`}
+                    className={`${navLinkColor} block py-3 xl:py-2 hover:text-[#e0ff98] duration-200`}
                   >
                     Tour Package
                   </Link>
                 </li>
 
                 {/* Adventures */}
-                <li className="w-full md:w-auto">
+                <li className="w-full xl:w-auto">
                   <Link
                     to="/adventures"
                     onClick={closeMenu}
-                    className={`${navLinkColor} block py-3 md:py-2 hover:text-[#e0ff98] duration-200`}
+                    className={`${navLinkColor} block py-3 xl:py-2 hover:text-[#e0ff98] duration-200`}
                   >
                     Adventures
                   </Link>
                 </li>
 
                 {/* Travel Blog */}
-                <li className="w-full md:w-auto">
+                <li className="w-full xl:w-auto">
                   <Link
                     to="/blogs"
                     onClick={closeMenu}
-                    className={`${navLinkColor} block py-3 md:py-2 hover:text-[#e0ff98] duration-200`}
+                    className={`${navLinkColor} block py-3 xl:py-2 hover:text-[#e0ff98] duration-200`}
                   >
                     Travel Blog
                   </Link>
                 </li>
 
                 {/* About Us */}
-                <li className="w-full md:w-auto">
+                <li className="w-full xl:w-auto">
                   <Link
                     to="/about"
                     onClick={closeMenu}
-                    className={`${navLinkColor} block py-3 md:py-2 hover:text-[#e0ff98] duration-200`}
+                    className={`${navLinkColor} block py-3 xl:py-2 hover:text-[#e0ff98] duration-200`}
                   >
                     About Us
                   </Link>
                 </li>
 
                 {/* Contact Us */}
-                <li className="w-full md:w-auto">
+                <li className="w-full xl:w-auto">
                   <Link
                     to="/contact"
                     onClick={closeMenu}
-                    className={`${navLinkColor} block py-3 md:py-2 hover:text-[#e0ff98] duration-200`}
+                    className={`${navLinkColor} block py-3 xl:py-2 hover:text-[#e0ff98] duration-200`}
                   >
                     Contact Us
                   </Link>
                 </li>
 
-                {/* WhatsApp (Desktop) / Phone Call (Mobile) */}
-                <li className="relative mt-3 md:mt-0">
+                {/* WhatsApp / Call */}
+                <li className="relative mt-3 xl:mt-0">
+
+                  {/* Mobile & Tablet Call */}
                   <a
                     href="tel:+919671773155"
-                    className="bg-white px-6 py-3 rounded-[100px] flex md:hidden items-center gap-3 text-[#1A2A4C] whitespace-nowrap w-78 md:w-auto"
+                    className="bg-white px-6 py-3 rounded-[100px] flex xl:hidden items-center gap-3 text-[#1A2A4C] whitespace-nowrap w-80"
                   >
                     <img src={whatsapp} alt="Call" />
                     +91-9671773155
                   </a>
 
+                  {/* Desktop WhatsApp */}
                   <a
                     href="https://wa.me/919671773155?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20travel%20packages."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-white px-4 py-2 rounded-[100px] hidden md:flex items-start gap-2 text-[#1A2A4C] whitespace-nowrap w-78 md:w-auto"
+                    className="bg-white px-4 py-2 rounded-[100px] hidden xl:flex items-start gap-2 text-[#1A2A4C] whitespace-nowrap"
                   >
                     <img src={whatsapp} alt="WhatsApp" />
                     +91-9671773155
@@ -380,6 +388,7 @@ const isOverlayPage = isPackagePage || isBlogArticlePage || isBlogLandingPage;
                     </span>
                   </div>
                 </li>
+
               </ul>
             </div>
           </div>
