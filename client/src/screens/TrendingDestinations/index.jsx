@@ -1,54 +1,9 @@
-
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
-import manaliImg from "../../assets/manalis.webp";
-import shimlaImg from "../../assets/shimla.webp";
-import kasolImg from "../../assets/kasol.webp";
-import spitiImg from "../../assets/spiti.webp";
 import manalip from "../../assets/manalip.webp";
-import dharamshalasummer from "../../assets/dharamshalasummer.webp";
-import aboutmcleodganj from "../../assets/aboutmcleodganj.webp";
-
-const destinations = [
-  {
-    name: "Manali",
-    description: "Adventure, nature & snow",
-    image: manaliImg,
-    link: "/destinations/manali",
-  },
-  {
-    name: "Shimla",
-    description: "Heritage & hill station Charm",
-    image: shimlaImg,
-    link: "/destinations/shimla",
-  },
-  {
-    name: "Kasol",
-    description: "Riverside stays & a laid-back vibe",
-    image: kasolImg,
-    link: "/destinations/kasol",
-  },
-  {
-    name: "Spiti Valley",
-    description: "A high-altitude desert wonder",
-    image: spitiImg,
-    link: "/destinations/spiti",
-  },
-  {
-    name: "Mcleod Ganj",
-    description: "A vibrant town with rich cultural heritage",
-    image: aboutmcleodganj,
-    link: "/destinations/mcleod-ganj",
-  },
-  {
-    name: "Dharamshala",
-    description: "A serene town nestled in the Himalayas",
-    image: dharamshalasummer,
-    link: "/destinations/dharamshala",
-  }
-];
+import { featuredDestinations } from "../../data/destinations";
 
 const TrendingDestinations = ({ asPage = false }) => {
   const { pathname } = useLocation();
@@ -98,7 +53,10 @@ const TrendingDestinations = ({ asPage = false }) => {
               </span>
 
               {asPage ? (
-                <h1 className="text-[32px] sm:text-[36px] md:text-[36px] leading-tight font-bold text-[#1d2d50]" style={{ fontFamily: "Google Sans, sans-serif" }}>
+                <h1
+                  className="text-[32px] sm:text-[36px] md:text-[36px] leading-tight font-bold text-[#1d2d50]"
+                  style={{ fontFamily: "Google Sans, sans-serif" }}
+                >
                   Explore Himachal Pradesh Destinations
                 </h1>
               ) : (
@@ -146,10 +104,13 @@ const TrendingDestinations = ({ asPage = false }) => {
 
           {/* Destination Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-            {(asPage ? destinations : destinations.slice(0, 4)).map((destination) => (
+            {(asPage
+              ? featuredDestinations
+              : featuredDestinations.slice(0, 4)
+            ).map((destination) => (
               <Link
                 to={destination.link}
-                key={destination.name}
+                key={destination.slug}
                 className="relative group h-[420px] md:h-[460px] overflow-hidden rounded-[28px] block"
               >
                 {/* Background Image */}
