@@ -134,11 +134,10 @@ const Navbar = () => {
       >
         <nav>
           <div
-            className={`max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 gap-3 ${
-              isOverlayPage
-                ? "bg-transparent"
-                : "bg-[#f8f8f8] xl:bg-transparent"
-            }`}
+            className={`max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 gap-3 ${isOverlayPage
+              ? "bg-transparent"
+              : "bg-[#f8f8f8] xl:bg-transparent"
+              }`}
           >
             {/* Logo */}
             <Link to="/" className="flex items-center mr-auto">
@@ -209,9 +208,8 @@ const Navbar = () => {
             {/* Navigation Menu */}
             <div
               id="navbar-sticky"
-              className={`w-full xl:flex xl:w-auto xl:order-1 ${
-                isMenuOpen ? "block" : "hidden"
-              }`}
+              className={`w-full xl:flex xl:w-auto xl:order-1 ${isMenuOpen ? "block" : "hidden"
+                }`}
             >
               <ul className="flex flex-col items-center p-4 xl:p-0 mt-4 font-normal xl:flex-row xl:space-x-6 xl:mt-0 bg-[#eaeaea] xl:bg-transparent rounded-[20px]">
 
@@ -267,9 +265,8 @@ const Navbar = () => {
 
                   {/* State and sub-destination menu */}
                   <div
-                    className={`xl:absolute xl:top-full xl:left-0 xl:pt-3 z-50 w-full xl:w-[330px] ${
-                      isDestinationOpen ? "block" : "hidden"
-                    }`}
+                    className={`xl:absolute xl:top-full xl:left-0 xl:pt-3 z-50 w-full xl:w-[330px] ${isDestinationOpen ? "block" : "hidden"
+                      }`}
                   >
                     <ul className="bg-white rounded-xl shadow-xl p-3 space-y-1">
                       <li>
@@ -333,15 +330,30 @@ const Navbar = () => {
                                 </button>
 
                                 <ul
-                                  className={`${isSubMenuOpen ? "block" : "hidden"} md:absolute flex flex-wrap  gap-3  md:top-12 md:w-[100%] md:z-[60] bg-white rounded-xl shadow-xl p-3 space-y-1`}
+                                  className={`${isSubMenuOpen ? "block" : "hidden"} md:absolute flex flex-wrap xl:flex-col xl:gap-0 xl:left-77 xl:top-0  xl:w-[80%]  gap-3  md:top-12 md:w-[100%] md:z-[60] bg-white border-l-0 rounded-r-2xl  p-3 space-y-1 shadow-mist-400 border-1 border-transparent
+  [background:linear-gradient(#ffff,#ffff)_padding-box,linear-gradient(90deg,#ffff,#8db828,#8db828)_border-box]`}
                                 >
                                   {subDestinations.map((subDestination) => (
                                     <li key={subDestination.slug}>
+
                                       <Link
                                         to={subDestination.link}
                                         onClick={closeMenu}
-                                        className="bg-gray-100 block px-4 py-3 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
+                                        className="group bg-gray-100 flex flex-row-reverse justify-between items-center gap-1 block px-4 py-2 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
                                       >
+                                        <svg
+                                          viewBox="0 0 24 24"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="1.8"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          aria-hidden="true"
+                                          className="h-4 w-4 text-lime-600 transition-colors duration-300 group-hover:text-white"
+                                        >
+                                          <path d="M4 12h16M14 6l6 6-6 6"></path>
+                                        </svg>
+
                                         {subDestination.name}
                                       </Link>
                                     </li>
