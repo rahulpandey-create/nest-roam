@@ -152,7 +152,7 @@ const TourPackages = () => {
 
                 <div className="absolute inset-0 bg-[#101d32]/65"></div>
 
-                <div className="relative z-10 text-center px-5 max-w-[900px] mx-auto">
+                <div className="relative z-10 text-center px-5 max-w-[900px] md:pt-[100px] md:mt-[50px] md:pb-[70px] xl:pt-[50px] mx-auto">
 
                     <p className="text-[20px] font-light mb-3 md:mb-1 text-white mt-12 md:mt-20">
                         Explore With Nestroam

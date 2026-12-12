@@ -262,7 +262,7 @@ const ShimlaPackage = () => {
                   index === 1 ? "md:border-r" : ""
                 } border-gray-100`}
               >
-                <div className="w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-2xl bg-[#f1f7e8] flex items-center justify-center text-[#719f18]">
+                <div className="w-11 h-11 md:w-11 md:h-11 shrink-0 rounded-2xl bg-[#f1f7e8] flex items-center justify-center text-[#719f18]">
                   <Icon size={22} />
                 </div>
 
