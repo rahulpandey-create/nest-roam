@@ -27,7 +27,7 @@ RewriteRule ^ https://nestroamholidays.com%{REQUEST_URI} [R=301,L]
 
 # Normalize trailing slashes on public content routes.
 RewriteRule ^(destinations|tour-packages)/$ https://nestroamholidays.com/$1 [R=301,L,NC]
-RewriteRule ^(destinations|tour-packages)/(manali|shimla|kasol|spiti|dharamshala|mcleod-ganj)/$ https://nestroamholidays.com/$1/$2 [R=301,L,NC]
+RewriteRule ^(destinations|tour-packages)/(manali|shimla|kasol|spiti|dharamshala|mcleod-ganj|jammu-kashmir)/$ https://nestroamholidays.com/$1/$2 [R=301,L,NC]
 RewriteRule ^(adventure|about|contact|blogs)/$ https://nestroamholidays.com/$1 [R=301,L,NC]
 
 # Legacy routes: permanently redirect to the current lowercase URLs.
@@ -42,9 +42,9 @@ RewriteRule ^TourPackagesPage/?$ https://nestroamholidays.com/tour-packages [R=3
 
 # Serve the generated route-specific HTML before React Router fallbacks.
 RewriteRule ^destinations/?$ destinations.html [L]
-RewriteRule ^destinations/(manali|shimla|kasol|spiti|dharamshala|mcleod-ganj)/?$ destinations/$1.html [L,NC]
+RewriteRule ^destinations/(manali|shimla|kasol|spiti|dharamshala|mcleod-ganj|jammu-kashmir)/?$ destinations/$1.html [L,NC]
 RewriteRule ^tour-packages/?$ tour-packages.html [L]
-RewriteRule ^tour-packages/(manali|shimla|kasol|spiti)/?$ tour-packages/$1.html [L,NC]
+RewriteRule ^tour-packages/(manali|shimla|kasol|spiti|jammu-kashmir)/?$ tour-packages/$1.html [L,NC]
 RewriteRule ^(adventure|about|contact|blogs)/?$ $1.html [L,NC]
 
 # Existing files and directories are served normally.

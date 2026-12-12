@@ -5,6 +5,11 @@ import { ArrowUpRight } from "lucide-react";
 import manalip from "../../assets/manalip.webp";
 import { featuredDestinations } from "../../data/destinations";
 
+const homepageFeaturedDestinations = [
+  ...featuredDestinations.filter((destination) => destination.slug !== "jammu-kashmir").slice(0, 3),
+  ...featuredDestinations.filter((destination) => destination.slug === "jammu-kashmir"),
+];
+
 const TrendingDestinations = ({ asPage = false }) => {
   const { pathname } = useLocation();
 
@@ -15,7 +20,7 @@ const TrendingDestinations = ({ asPage = false }) => {
         <section className="relative min-h-[350px] md:min-h-[550px] flex items-center justify-center overflow-hidden mt-[0px] md:mt-[-150px]">
           <img
             src={manalip}
-            alt="Himachal Pradesh mountains"
+            alt="Himalayan mountain landscape"
             className="absolute inset-0 w-full h-full object-cover"
           />
 
@@ -31,8 +36,8 @@ const TrendingDestinations = ({ asPage = false }) => {
             </h1>
 
             <p className="mt-3 md:mt-1 max-w-xl mx-auto text-[16px] font-light leading-relaxed text-white/90 text-center">
-              Discover beautiful destinations, exciting adventures and
-              unforgettable journeys with our exclusive travel experiences.
+              Discover beautiful destinations across Himachal Pradesh and
+              Jammu &amp; Kashmir, with exciting experiences and memorable journeys.
             </p>
           </div>
         </section>
@@ -57,7 +62,7 @@ const TrendingDestinations = ({ asPage = false }) => {
                   className="text-[32px] sm:text-[36px] md:text-[36px] leading-tight font-bold text-[#1d2d50]"
                   style={{ fontFamily: "Google Sans, sans-serif" }}
                 >
-                  Explore Himachal Pradesh Destinations
+                  Explore Our Destinations
                 </h1>
               ) : (
                 <h2 className="text-[36px] sm:text-[36px] md:text-[36px] leading-tight font-bold text-[#1d2d50]">
@@ -72,8 +77,8 @@ const TrendingDestinations = ({ asPage = false }) => {
             {/* Description - 4 Columns */}
             <div className="md:col-span-4 max-w-[640px] lg:pt-1">
               <p className="text-[16px] md:text-[16px] leading-[1.55] text-[#414141] font-normal">
-                Discover Himachal’s stunning destinations, peaceful valleys, and
-                unforgettable mountain experiences.
+                Discover Himalayan destinations across Himachal Pradesh and
+                Jammu &amp; Kashmir, with scenic valleys and memorable local experiences.
               </p>
 
               {pathname !== "/destinations" && (
@@ -104,15 +109,12 @@ const TrendingDestinations = ({ asPage = false }) => {
 
           {/* Destination Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-            {(asPage
-              ? featuredDestinations
-              : featuredDestinations.slice(0, 4)
-            ).map((destination) => (
-              <Link
-                to={destination.link}
-                key={destination.slug}
-                className="relative group h-[420px] md:h-[460px] overflow-hidden rounded-[28px] block"
-              >
+            {(asPage ? featuredDestinations : homepageFeaturedDestinations).map((destination) => (
+              <div key={destination.slug} className="relative">
+                <Link
+                  to={destination.link}
+                  className="relative group h-[420px] md:h-[460px] overflow-hidden rounded-[28px] block"
+                >
                 {/* Background Image */}
                 <img
                   src={destination.image}
@@ -134,19 +136,30 @@ const TrendingDestinations = ({ asPage = false }) => {
                   </p>
                 </div>
 
-                {/* Arrow Button */}
-                <div className="absolute bottom-0 right-0 z-20 w-[72px] h-[78px] bg-white rounded-tl-[38px] flex items-center justify-center">
-                  <div className="absolute -top-8 right-0 w-8 h-8 bg-transparent rounded-br-[32px] shadow-[8px_8px_0_8px_white]" />
+                  {/* Arrow Button */}
+                  <div className="absolute bottom-0 right-0 z-20 w-[72px] h-[78px] bg-white rounded-tl-[38px] flex items-center justify-center">
+                    <div className="absolute -top-8 right-0 w-8 h-8 bg-transparent rounded-br-[32px] shadow-[8px_8px_0_8px_white]" />
 
-                  <div className="absolute bottom-0 -left-8 w-8 h-8 bg-transparent rounded-br-[32px] shadow-[8px_8px_0_8px_white]" />
+                    <div className="absolute bottom-0 -left-8 w-8 h-8 bg-transparent rounded-br-[32px] shadow-[8px_8px_0_8px_white]" />
 
-                  <ArrowUpRight
-                    size={28}
-                    strokeWidth={1.7}
-                    className="text-[#1d2d50] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </div>
-              </Link>
+                    <ArrowUpRight
+                      size={28}
+                      strokeWidth={1.7}
+                      className="text-[#1d2d50] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
+                  </div>
+                </Link>
+                {destination.slug === "jammu-kashmir" && (
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:Landscape_reflection_in_Dal_Lake,_Srinagar,_Kashmir,_India.jpg"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="absolute top-2 left-2 z-30 rounded-full bg-black/60 px-2.5 py-1 text-[9px] text-white underline underline-offset-2"
+                  >
+                    Photo: Kreativeart · CC BY-SA 4.0
+                  </a>
+                )}
+              </div>
             ))}
           </div>
         </div>

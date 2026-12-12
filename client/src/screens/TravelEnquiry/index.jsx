@@ -6,7 +6,7 @@ import TravelEnquiryForm from "../components/TravelEnquiryForm";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 
-const TravelEnquiry = () => {
+const TravelEnquiry = ({ defaultDestination = "" }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState({
     type: "",
@@ -121,7 +121,7 @@ const TravelEnquiry = () => {
             {/* Description */}
             <p className="text-[16px] leading-[1.55] text-[#414141] font-normal max-w-[650px] mx-auto my-3 md:my-4">
               Tell us your travel plans and we’ll get back with the best
-              options <br /> for your himachal getaway
+              options <br /> for your next mountain getaway
             </p>
 
             {/* Reusable Form */}
@@ -130,6 +130,7 @@ const TravelEnquiry = () => {
               buttonText="Send Enquiry"
               isSubmitting={isSubmitting}
               status={status}
+              defaultDestination={defaultDestination}
             />
 
           </div>

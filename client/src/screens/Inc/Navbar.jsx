@@ -360,6 +360,26 @@ const Navbar = () => {
                                   ))}
                                 </ul>
                               </>
+                            ) : destination.link ? (
+                              <Link
+                                to={destination.link}
+                                onClick={closeMenu}
+                                className="flex items-center justify-between gap-3 bg-gray-100 px-4 py-3 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
+                              >
+                                <span>{destination.name}</span>
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.8"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true"
+                                  className="h-4 w-4"
+                                >
+                                  <path d="M4 12h16M14 6l6 6-6 6" />
+                                </svg>
+                              </Link>
                             ) : (
                               <div
                                 aria-disabled="true"

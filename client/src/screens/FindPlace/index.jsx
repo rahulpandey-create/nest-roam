@@ -13,13 +13,7 @@ import {
 
 // Import the shared state + subdestination data used by the navbar/cards.
 // This relative path assumes FindPlace.jsx is two folders below src/.
-import { destinations as destinationGroups } from "../../data/destinations";
-
-// Build the selectable list automatically from every state's subDestinations.
-// Adding a subdestination to destinations.js automatically adds it here.
-const destinationOptions = destinationGroups.flatMap(
-  (state) => state.subDestinations ?? []
-);
+import { selectableDestinations as destinationOptions } from "../../data/destinations";
 
 const FindPlace = () => {
   const navigate = useNavigate();

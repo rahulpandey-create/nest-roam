@@ -85,7 +85,7 @@ function buildPrerenderedBody(page) {
       <h1>${escapeHtml(heading)}</h1>
       <p>${escapeHtml(intro)}</p>
       <a href="/contact">
-        Plan your Himachal trip with Nestroam Holidays
+        Plan your Himalayan trip with Nestroam Holidays
       </a>
     </main>
   `;

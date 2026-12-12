@@ -45,6 +45,8 @@ import BlogIndex from './screens/Blogs/BlogIndex';
 import BlogArticle from './screens/Blogs/BlogArticle';
 import McleodGanj from './screens/TrendingDestinations/McleodGanj';
 import Dharamshala from './screens/TrendingDestinations/Dharamshala';
+import JammuKashmir from './screens/TrendingDestinations/JammuKashmir';
+import JammuKashmirPackage from './screens/TourPackages/Packages/JammuKashmirPackage';
 
 function Home() {
   return (
@@ -120,6 +122,7 @@ export function AppContent() {
           <Route path="spiti" element={<Spiti />} />
           <Route path="mcleod-ganj" element={<McleodGanj />} />
           <Route path="dharamshala" element={<Dharamshala />} />
+          <Route path="jammu-kashmir" element={<JammuKashmir />} />
         </Route>
 
         {/* Tour packages: /tour-packages/:packageSlug */}
@@ -129,6 +132,7 @@ export function AppContent() {
           <Route path="shimla" element={<ShimlaPackage />} />
           <Route path="spiti" element={<SpitiPackage />} />
           <Route path="kasol" element={<KasolPackage />} />
+          <Route path="jammu-kashmir" element={<JammuKashmirPackage />} />
         </Route>
         <Route path="tour-packages/:slug" element={<DynamicPackage />} />
 

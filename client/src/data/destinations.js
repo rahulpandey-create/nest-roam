@@ -1,13 +1,9 @@
 /**
- * Shared destination data for the navbar dropdown and destination cards.
+ * Shared destination data used by the navbar, destination cards and search.
  *
- * TO ADD A DESTINATION:
- * 1. Add its image import above (if it should appear as a featured card).
- * 2. Add one object inside the relevant state's subDestinations array.
- *
- * TO ADD A STATE:
- * Add one object to this array. Leave subDestinations empty until its
- * destination pages are ready; the navbar will show "Coming soon".
+ * A region can either:
+ * - expose a direct `link` when it has one destination landing page; or
+ * - expose `subDestinations` when it contains separately implemented pages.
  *
  * Keep every `link` aligned with an existing React Router route.
  */
@@ -18,6 +14,11 @@ import kasolImg from "../assets/kasol.webp";
 import spitiImg from "../assets/spiti.webp";
 import dharamshalasummer from "../assets/dharamshalasummer.webp";
 import aboutmcleodganj from "../assets/aboutmcleodganj.webp";
+
+// Dal Lake landscape photograph by Kreativeart, Wikimedia Commons.
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+export const jammuKashmirImage =
+  "https://upload.wikimedia.org/wikipedia/commons/5/5e/Landscape_reflection_in_Dal_Lake%2C_Srinagar%2C_Kashmir%2C_India.jpg";
 
 export const destinations = [
   {
@@ -74,6 +75,14 @@ export const destinations = [
       },
     ],
   },
+  {
+    name: "Jammu & Kashmir",
+    slug: "jammu-kashmir",
+    link: "/destinations/jammu-kashmir",
+    description: "Alpine meadows, lakes & Himalayan views",
+    image: jammuKashmirImage,
+    featured: true,
+  },
   { name: "Rajasthan", slug: "rajasthan", subDestinations: [] },
   { name: "Uttarakhand", slug: "uttarakhand", subDestinations: [] },
   { name: "Leh Ladakh", slug: "leh-ladakh", subDestinations: [] },
@@ -82,7 +91,16 @@ export const destinations = [
   { name: "Goa", slug: "goa", subDestinations: [] },
 ];
 
-// Only destinations marked `featured: true` appear in TrendingDestinations.
-export const featuredDestinations = destinations.flatMap((state) =>
-  (state.subDestinations ?? []).filter((destination) => destination.featured)
-);
+// Featured entries appear in the destinations section on the homepage and
+// the full destinations page. Directly linked regions and nested destinations
+// are both supported.
+export const featuredDestinations = destinations.flatMap((region) => [
+  ...(region.featured && region.link ? [region] : []),
+  ...(region.subDestinations ?? []).filter((destination) => destination.featured),
+]);
+
+// Destinations available in the homepage search selector.
+export const selectableDestinations = destinations.flatMap((region) => [
+  ...(region.link ? [region] : []),
+  ...(region.subDestinations ?? []),
+]);

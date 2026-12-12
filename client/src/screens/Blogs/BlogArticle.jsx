@@ -159,7 +159,7 @@ export default function BlogArticle() {
         <aside className="blog-article-sidebar">
           <section className="blog-sidebar-cta">
             <p className="blog-sidebar-kicker">Nestroam Holidays</p>
-            <h2>Make your Himachal trip happen.</h2>
+            <h2>Make your next mountain trip happen.</h2>
             <p>
               Discover thoughtfully planned journeys, local experiences and
               flexible itineraries.
@@ -207,7 +207,7 @@ export default function BlogArticle() {
 
       <section className="blog-article-cta">
         <p className="inline-flex items-center justify-center  bg-[#8fc31f] text-[#1a2a4c] text-[14px] font-semibold px-8 py-2 rounded-full mb-4 md:mb-6" style={{ color: '#1a2a4c' }}> Keep exploring</p>
-        <h2 className="mt-4">Your next Himachal story is waiting.</h2>
+        <h2 className="mt-4">Your next Himalayan story is waiting.</h2>
         <p>Browse more travel inspiration or start planning your journey.</p>
         <div>
           <Link to="/blogs" className="blog-cta-secondary">More articles</Link>

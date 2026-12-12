@@ -5,8 +5,9 @@ import seoConfig from "../src/seo/seoConfig.json" with { type: "json" };
 const expectedRoutes = [
   "/", "/destinations", "/destinations/manali", "/destinations/shimla",
   "/destinations/kasol", "/destinations/spiti", "/destinations/dharamshala",
-  "/destinations/mcleod-ganj", "/tour-packages", "/tour-packages/manali",
+  "/destinations/mcleod-ganj", "/destinations/jammu-kashmir", "/tour-packages", "/tour-packages/manali",
   "/tour-packages/shimla", "/tour-packages/kasol", "/tour-packages/spiti",
+  "/tour-packages/jammu-kashmir",
   "/adventure", "/about", "/contact", "/blogs",
 ];
 
@@ -24,8 +25,8 @@ for (const [route, page] of Object.entries(seoConfig.routes)) {
 assert.equal(seoConfig.routes["/blogs"].title, "Himachal Travel Blog: Tips & Guides | Nestroam Holidays");
 assert.equal(seoConfig.routes["/blogs"].focusKeyword, "Himachal travel blog");
 
-const rewriteRules = await readFile(new URL("../../deployment/.htaccess", import.meta.url), "utf8");
-for (const route of ["dharamshala", "mcleod-ganj", "blogs"]) {
+const rewriteRules = await readFile(new URL("../public/.htaccess", import.meta.url), "utf8");
+for (const route of ["dharamshala", "mcleod-ganj", "jammu-kashmir", "blogs"]) {
   assert.ok(rewriteRules.includes(route), `Missing Apache route rule: ${route}`);
 }
 

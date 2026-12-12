@@ -10,7 +10,7 @@ export default function NotFound() {
 
         <img
           src={adventurebgg}
-          alt="Himachal Pradesh mountains"
+          alt="Himalayan mountain landscape"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 

@@ -60,11 +60,12 @@ const TravelEnquiryForm = ({
   className = "",
   isSubmitting = false,
   status = { type: "", message: "" },
+  defaultDestination = "",
 }) => {
   const travelDateRef = useRef(null);
 
   // Custom field states
-  const [destination, setDestination] = useState("");
+  const [destination, setDestination] = useState(defaultDestination);
   const [customDestination, setCustomDestination] = useState("");
 
   const [travellers, setTravellers] = useState("");
@@ -162,13 +163,14 @@ const TravelEnquiryForm = ({
             className={`${inputStyle} cursor-pointer ${destination ? "text-[#333]" : "text-[#808080]"
               }`}
           >
-
+            <option value="" disabled>Select Destination</option>
             <option value="Dharamshala">Dharamshala</option>
             <option value="Mcleod Ganj">Mcleod Ganj</option>
             <option value="Manali">Manali</option>
             <option value="Shimla">Shimla</option>
             <option value="Kasol">Kasol</option>
             <option value="Spiti">Spiti Valley</option>
+            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
             <option value="custom">Enter Custom Destination</option>
 
           </select>

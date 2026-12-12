@@ -5,12 +5,13 @@ import bghimachal from "../../assets/bghimachal.webp";
 import manali from "../../assets/manali.webp";
 import manaliinner from '../../assets/manalibg.webp';
 import spitivalley from '../../assets/spitivalley.webp';
+import { jammuKashmirImage } from "../../data/destinations";
 
 const SLIDES = [
   {
     eyebrow: "Your Mountain Escape Awaits",
-    title: "Discover Himachal",
-    text: "Breathtaking landscapes, charming hill towns, thrilling adventures and unforgettable experiences.",
+    title: "Discover the Himalayas",
+    text: "Explore mountain landscapes, charming hill towns, lakeside escapes, thrilling adventures and unforgettable experiences across the Himalayas.",
     image: bghimachal,
   },
   {
@@ -24,6 +25,14 @@ const SLIDES = [
     title: "Spiti Valley",
     text: "High-altitude deserts, ancient monasteries and the clearest night skies in the Himalayas.",
     image: spitivalley,
+  },
+  {
+    eyebrow: "Lakes, Meadows and Mountain Views",
+    title: "Jammu & Kashmir",
+    text: "Discover the landscapes of Srinagar, Gulmarg, Pahalgam and Sonamarg. Our first tour package is coming soon.",
+    image: jammuKashmirImage,
+    link: "/destinations/jammu-kashmir",
+    ctaText: "Explore Destination",
   },
   {
     eyebrow: "Slow Mornings by the River",
@@ -131,9 +140,9 @@ export default function Banner() {
 
   return (
     <section
-      className="relative h-[85 vh] min-h-[426px] md:h-screen md:min-h-[560px] xl:mt-[-150px] w-full overflow-hidden bg-neutral-900 font-['Figtree',sans-serif] text-white"
+      className="relative h-[85vh] min-h-[426px] md:h-screen md:min-h-[560px] xl:mt-[-150px] w-full overflow-hidden bg-neutral-900 font-['Figtree',sans-serif] text-white"
       aria-roledescription="carousel"
-      aria-label="Himachal destinations"
+      aria-label="Himalayan destinations"
     >
       
       {/* Background Images */}
@@ -196,10 +205,10 @@ export default function Banner() {
             {/* Buttons */}
             <div className="mt-5 md:mt-10 flex flex-wrap items-center gap-4">
               <Link
-                to="/tour-packages"
+                to={SLIDES[index].link || "/tour-packages"}
                 className="btn-font group inline-flex min-w-[15rem] items-center justify-between gap-6 rounded-full bg-white px-8 py-4 text-lg font-normal text-neutral-900 transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Explore Packages
+                {SLIDES[index].ctaText || "Explore Packages"}
                 <ArrowRight className="h-6 w-6 text-lime-600 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -212,6 +221,12 @@ export default function Banner() {
               </button>
             </div>
           </div>
+
+          {SLIDES[index].title === "Jammu & Kashmir" && (
+            <p className="absolute bottom-3 right-4 z-20 text-right text-[10px] text-white/80 md:right-8">
+              Photo: <a href="https://commons.wikimedia.org/wiki/File:Landscape_reflection_in_Dal_Lake,_Srinagar,_Kashmir,_India.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2">Kreativeart / Wikimedia Commons</a> · CC BY-SA 4.0
+            </p>
+          )}
 
           {/* Right Slider Controls */}
           <div className="flex ml-auto relative top-[-126px] md:top-[100px]">

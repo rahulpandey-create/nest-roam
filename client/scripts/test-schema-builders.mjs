@@ -12,6 +12,16 @@ for (const route of Object.keys(seoConfig.routes)) {
   assert.ok(Array.isArray(schema["@graph"]));
 }
 
+const destinationSchema = buildStructuredData("/destinations/jammu-kashmir", seoConfig);
+const jammuDestination = destinationSchema["@graph"].find((node) => node["@type"] === "TouristDestination");
+assert.equal(jammuDestination?.name, "Jammu & Kashmir");
+assert.equal(jammuDestination?.containedInPlace?.name, "Jammu and Kashmir");
+
+const comingSoonSchema = buildStructuredData("/tour-packages/jammu-kashmir", seoConfig);
+const comingSoonTrip = comingSoonSchema["@graph"].find((node) => node["@type"] === "TouristTrip");
+assert.equal(comingSoonTrip?.name, "Jammu & Kashmir Escape");
+assert.equal(comingSoonTrip?.offers, undefined, "Coming-soon package must not publish a price offer");
+
 const blog = buildBlogSchema({
   title: "Test travel article",
   slug: "test-travel-article",

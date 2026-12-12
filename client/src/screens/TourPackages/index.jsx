@@ -5,6 +5,7 @@ import { CalendarDays, ArrowUpRight } from "lucide-react";
 import manalip from "../../assets/manalip.webp";
 import shimlap from "../../assets/shimlap.webp";
 import spitip from "../../assets/spitip.webp";
+import { jammuKashmirImage } from "../../data/destinations";
 import { API } from "../../admin/adminApi";
 
 const fallbackPackages = [
@@ -68,6 +69,19 @@ const fallbackPackages = [
             "Explore Shimla, Kufri, Kullu, Manali and Kasol on a 7-day Himalayan journey featuring scenic valleys and mountain sightseeing.",
         link: "/tour-packages/kasol",
     },
+    {
+        id: 6,
+        title: "Jammu & Kashmir Escape",
+        image: jammuKashmirImage,
+        badge: "Coming Soon",
+        duration: "Itinerary to be announced",
+        location: "Jammu & Kashmir",
+        price: null,
+        status: "coming-soon",
+        description:
+            "A new Himalayan journey through the lakes, valleys and mountain landscapes of Jammu & Kashmir. Package details will be announced soon.",
+        link: "/tour-packages/jammu-kashmir",
+    },
 ];
 
 const TourPackages = () => {
@@ -80,7 +94,9 @@ const TourPackages = () => {
             .then((response) => response.ok ? response.json() : Promise.reject(new Error("Package API unavailable")))
             .then((data) => {
                 if (!active || !Array.isArray(data.packages) || data.packages.length === 0) return;
-                const managedPackages = data.packages.map((item) => ({
+                const managedPackages = data.packages
+                    .filter((item) => item.slug !== "jammu-kashmir")
+                    .map((item) => ({
                     id: `managed-${item.id}`,
                     slug: item.slug,
                     title: item.title,
@@ -97,7 +113,10 @@ const TourPackages = () => {
                 }));
                 const managedSlugs = new Set(managedPackages.map((item) => item.slug));
                 setPackages([
-                    ...fallbackPackages.filter((item) => !managedSlugs.has(item.link.split("/").pop())),
+                    ...fallbackPackages.filter((item) =>
+                        item.status === "coming-soon" ||
+                        !managedSlugs.has(item.link.split("/").pop())
+                    ),
                     ...managedPackages,
                 ]);
             })
@@ -146,7 +165,7 @@ const TourPackages = () => {
 
                 <img
                     src={manalip}
-                    alt="Himachal Pradesh mountains"
+                    alt="Himalayan mountain landscape"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
 
@@ -287,8 +306,13 @@ const TourPackages = () => {
 
                                         {/* Badge */}
                                         {item.badge && (
-                                            <span className="absolute top-[20px] md:top-[50px] left-0 bg-white text-[#1d2d50] text-[16px] md:text-[18px] font-semibold px-8 py-2 md:py-4 rounded-r-full">
+                                            <span className={`absolute left-0 top-[20px] rounded-r-full px-6 py-2 text-[14px] font-semibold md:top-[50px] md:px-8 md:py-4 md:text-[16px] ${item.status === "coming-soon" ? "bg-[#fff3d7] text-[#805d1b]" : "bg-white text-[#1d2d50]"}`}>
                                                 {item.badge}
+                                            </span>
+                                        )}
+                                        {item.status === "coming-soon" && (
+                                            <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[10px] text-white">
+                                                Photo: Kreativeart / CC BY-SA 4.0
                                             </span>
                                         )}
 
@@ -326,7 +350,11 @@ const TourPackages = () => {
                                                 {/* Price */}
                                                 <div className="flex items-baseline flex-wrap gap-0 min-w-0">
 
-                                                    {item.price !== null && item.price !== undefined && item.price !== "" ? (
+                                                    {item.status === "coming-soon" ? (
+                                                        <span className="rounded-full bg-[#fff3d7] px-4 py-2 text-[14px] font-bold text-[#805d1b] md:text-[15px]">
+                                                            Coming Soon
+                                                        </span>
+                                                    ) : item.price !== null && item.price !== undefined && item.price !== "" ? (
                                                         <>
                                                             <span className="text-[#8fc31f] text-[23px] md:text-[27px] font-bold whitespace-nowrap">
                                                                 {item.price}
@@ -348,7 +376,7 @@ const TourPackages = () => {
                                                     to={item.link}
                                                     className="tour-book-btn"
                                                 >
-                                                    View more
+                                                    {item.status === "coming-soon" ? "View details" : "View more"}
 
                                                     <ArrowUpRight
                                                         size={24}

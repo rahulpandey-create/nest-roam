@@ -90,7 +90,7 @@ export default function BlogIndex() {
           <p className="blog-eyebrow">Nestroam Journal</p>
           <h1>Stories, guides &amp; mountain inspiration</h1>
           <p>
-            Explore Himachal through practical travel guides, destination stories,
+            Explore the Himalayas through practical travel guides, destination stories,
             itineraries and ideas for your next escape.
           </p>
           
@@ -269,7 +269,7 @@ export default function BlogIndex() {
       <section className="blog-index-cta">
         <div>
           <p className="blog-section-kicker">Your next story starts here</p>
-          <h2>Ready to explore Himachal?</h2>
+          <h2>Ready to explore the Himalayas?</h2>
           <p>Find a trip that fits your pace, interests and travel dates.</p>
         </div>
         <Link to="/tour-packages">Explore tour packages <ArrowRight size={17} /></Link>

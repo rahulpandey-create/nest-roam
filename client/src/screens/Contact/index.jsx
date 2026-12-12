@@ -158,7 +158,7 @@ const Contact = () => {
           <div>
             <span class="inline-flex items-center justify-center bg-[#8fc31f] text-[#1d2d50] text-[15px] md:text-[16px] font-semibold px-9 py-2 rounded-full mb-5">We're Here To Help</span>
             <h2 class="text-[32px] sm:text-[36px] md:text-[36px] font-bold leading-tight text-[#1d2d50] mb-3">Every Great Journey Starts With A Conversation</h2>
-            <p class="text-[16px] leading-[1.55] text-[#414141] max-w-[600px] mb-3">Tell us your travel plans and we’ll get back with the best options for your himachal getaway</p>
+            <p class="text-[16px] leading-[1.55] text-[#414141] max-w-[600px] mb-3">Tell us your travel plans and we’ll get back with the best options for your next mountain getaway</p>
             <p class="text-[16px] leading-[1.55] text-[#414141] max-w-[600px] mb-3">Planning a mountain escape, an adventurous road trip or a
               peaceful getaway? We would love to hear about your travel plans.</p>
             <p class="text-[16px] leading-[1.55] text-[#414141] max-w-[600px] ">Reach out to Nestroam and let us help you discover the right destination and create a travel experience worth remembering.</p>

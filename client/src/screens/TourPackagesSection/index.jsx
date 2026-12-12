@@ -10,6 +10,7 @@ import "swiper/css/navigation";
 import manalip from '../../assets/manalip.webp';
 import shimlap from "../../assets/shimlap.webp";
 import spitip from "../../assets/spitip.webp";
+import { jammuKashmirImage } from "../../data/destinations";
 import { API } from "../../admin/adminApi";
 
 
@@ -50,6 +51,16 @@ const fallbackPackages = [
     price: "9,999",
     link: "/tour-packages/kasol",
   },
+  {
+    id: 5,
+    title: "Jammu & Kashmir Escape",
+    image: jammuKashmirImage,
+    badge: "Coming Soon",
+    nights: "Itinerary to be announced",
+    price: null,
+    status: "coming-soon",
+    link: "/tour-packages/jammu-kashmir",
+  },
 ];
 
 
@@ -65,7 +76,9 @@ const TourPackagesSection = () => {
             .then((response) => response.ok ? response.json() : Promise.reject(new Error("Package API unavailable")))
             .then((data) => {
                 if (!active || !Array.isArray(data.packages) || data.packages.length === 0) return;
-                const managed = data.packages.map((item) => ({
+                const managed = data.packages
+                    .filter((item) => item.slug !== "jammu-kashmir")
+                    .map((item) => ({
                     id: `managed-${item.id}`,
                     title: item.title,
                     image: item.cover_image?.startsWith("http") ? item.cover_image : `${API}${item.cover_image}`,
@@ -77,9 +90,14 @@ const TourPackagesSection = () => {
                     priceLabel: item.price_label || "per person",
                     link: `/tour-packages/${item.slug}`,
                 }));
-                const slugs = new Set(data.packages.map((item) => item.slug));
+                const managedSlugs = new Set(
+                    managed.map((item) => item.link.split("/").pop()),
+                );
                 setPackages([
-                    ...fallbackPackages.filter((item) => !slugs.has(item.link.split("/").pop())),
+                    ...fallbackPackages.filter((item) =>
+                        item.status === "coming-soon" ||
+                        !managedSlugs.has(item.link.split("/").pop())
+                    ),
                     ...managed,
                 ]);
             })
@@ -230,8 +248,13 @@ const TourPackagesSection = () => {
                                         />
 
                                         {item.badge && (
-                                            <span className="tour-card-badge">
+                                            <span className={`tour-card-badge ${item.status === "coming-soon" ? "!bg-[#fff3d7] !text-[#805d1b]" : ""}`}>
                                                 {item.badge}
+                                            </span>
+                                        )}
+                                        {item.status === "coming-soon" && (
+                                            <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[10px] text-white">
+                                                Photo: Kreativeart / CC BY-SA 4.0
                                             </span>
                                         )}
 
@@ -266,7 +289,9 @@ const TourPackagesSection = () => {
                                         <div className="tour-card-bottom">
 
                                             <div className="tour-price">
-                                                {item.price !== null && item.price !== undefined && item.price !== "" ? (
+                                                {item.status === "coming-soon" ? (
+                                                    <strong className="!text-[15px] !text-[#805d1b]">Coming Soon</strong>
+                                                ) : item.price !== null && item.price !== undefined && item.price !== "" ? (
                                                     <>
                                                         <strong>₹{item.price}</strong>
                                                         <span>/{(item.priceLabel || "per person").replace(/^per\s*/i, "")}</span>
@@ -277,7 +302,7 @@ const TourPackagesSection = () => {
                                             </div>
 
                                             <Link to={item.link} className="tour-book-btn">
-                                                View more
+                                                {item.status === "coming-soon" ? "View details" : "View more"}
 
                                                 <span>
                                                     <svg

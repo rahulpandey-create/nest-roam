@@ -11,6 +11,7 @@ const DESTINATIONS = [
   { name: "Spiti Valley", path: "/destinations/spiti" },
   { name: "Mcleod Ganj", path: "/destinations/mcleod-ganj" },
   { name: "Dharamshala", path: "/destinations/dharamshala" },
+  { name: "Jammu & Kashmir", path: "/destinations/jammu-kashmir" },
 ];
 
 const TOUR_PACKAGES = [
@@ -34,6 +35,11 @@ const TOUR_PACKAGES = [
     name: "Spiti Valley Expedition",
     path: "/tour-packages/spiti",
     destination: "Spiti Valley",
+  },
+  {
+    name: "Jammu & Kashmir Escape",
+    path: "/tour-packages/jammu-kashmir",
+    destination: "Jammu & Kashmir",
   },
 ];
 
@@ -158,13 +164,13 @@ export function buildStructuredData(pathname = "/", config) {
     contentUrl: imageUrl,
     width: 1400,
     height: 893,
-    caption: page.ogImageAlt || `${site.name} - Himachal Pradesh travel`,
+    caption: page.ogImageAlt || `${site.name} - Himalayan travel`,
   });
 
   if (page.schemaType === "home") {
     const destinations = listNode(
       `${siteUrl}/#destinations`,
-      "Himachal Pradesh destinations",
+      "Himalayan destinations",
       DESTINATIONS,
       siteUrl,
     );
@@ -175,7 +181,7 @@ export function buildStructuredData(pathname = "/", config) {
   if (page.schemaType === "destinationCollection") {
     const destinations = listNode(
       listId,
-      "Himachal Pradesh destinations",
+      "Himalayan destinations",
       DESTINATIONS,
       siteUrl,
     );
@@ -194,7 +200,7 @@ export function buildStructuredData(pathname = "/", config) {
       image: { "@id": imageId },
       containedInPlace: {
         "@type": "AdministrativeArea",
-        name: "Himachal Pradesh",
+        name: page.regionName || "Himachal Pradesh",
         containedInPlace: { "@type": "Country", name: "India" },
       },
     });
@@ -204,7 +210,7 @@ export function buildStructuredData(pathname = "/", config) {
   if (page.schemaType === "packageCollection") {
     const packages = listNode(
       listId,
-      "Himachal Pradesh tour packages",
+      "Himalayan tour packages",
       TOUR_PACKAGES,
       siteUrl,
       true,
@@ -229,7 +235,7 @@ export function buildStructuredData(pathname = "/", config) {
       ...(destinationPage?.description ? { description: destinationPage.description } : {}),
       containedInPlace: {
         "@type": "AdministrativeArea",
-        name: "Himachal Pradesh",
+        name: page.destinationRegion || "Himachal Pradesh",
         containedInPlace: { "@type": "Country", name: "India" },
       },
     });
