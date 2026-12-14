@@ -135,7 +135,8 @@ jobs:
             echo "::error::CPANEL_HOST DNS resolution failed"
             exit 1
           }
-
+          RUNNER_IP=$(curl -4fsS --max-time 10 https://api.ipify.org || echo "Unknown")
+          echo "GitHub Runner Public IP: $RUNNER_IP"
           echo "Checking SSH port connectivity..."
 
           timeout 10 bash -c 'exec 3<>"/dev/tcp/$1/$2"' _ "$CPANEL_HOST" "$CPANEL_PORT" || {
