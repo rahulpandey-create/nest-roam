@@ -111,58 +111,25 @@ jobs:
           name: frontend-build
           path: dist
 
+      
       - name: Configure SSH
         shell: bash
         env:
           SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
-          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
-          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
-          set -Eeuo pipefail
-
-          : "${SSH_PRIVATE_KEY:?Missing CPANEL_SSH_KEY}"
-          : "${CPANEL_HOST:?Missing CPANEL_HOST}"
-          : "${CPANEL_PORT:?Missing CPANEL_PORT}"
+          set -euo pipefail
 
           mkdir -p ~/.ssh
 
           printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/nest_roam_deploy
           chmod 600 ~/.ssh/nest_roam_deploy
 
-          echo "Checking DNS resolution..."
+          printf '%s\n' '[103.191.209.38]:22999 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINMBZU7C6Mi+eCOspcbQ5KyKl5mhh3Sk2sy8N8TcQh3t' > ~/.ssh/known_hosts
 
-          getent ahosts "$CPANEL_HOST" >/dev/null || {
-            echo "::error::CPANEL_HOST DNS resolution failed"
-            exit 1
-          }
-          RUNNER_IP=$(curl -4fsS --max-time 10 https://api.ipify.org || echo "Unknown")
-          echo "GitHub Runner Public IP: $RUNNER_IP"
-          echo "Checking SSH port connectivity..."
+          chmod 600 ~/.ssh/known_hosts
 
-          timeout 10 bash -c 'exec 3<>"/dev/tcp/$1/$2"' _ "$CPANEL_HOST" "$CPANEL_PORT" || {
-            echo "::error::Cannot connect to cPanel SSH port"
-            exit 1
-          }
+          echo "SSH configuration completed successfully."
 
-          echo "Retrieving SSH host key..."
-
-          ssh-keyscan -T 15 -p "$CPANEL_PORT" "$CPANEL_HOST" \
-            > "$RUNNER_TEMP/cpanel_known_hosts" \
-            2> "$RUNNER_TEMP/ssh-keyscan.log" || {
-              cat "$RUNNER_TEMP/ssh-keyscan.log"
-              echo "::error::SSH host-key retrieval failed"
-              exit 1
-            }
-
-          if [[ ! -s "$RUNNER_TEMP/cpanel_known_hosts" ]]; then
-            cat "$RUNNER_TEMP/ssh-keyscan.log"
-            echo "::error::No SSH host key received"
-            exit 1
-          fi
-
-          cat "$RUNNER_TEMP/cpanel_known_hosts" >> ~/.ssh/known_hosts
-
-          echo "SSH configuration successful."
 
       - name: Upload frontend files
         run: |
