@@ -5,7 +5,7 @@ import bghimachal from "../../assets/bghimachal.webp";
 import manali from "../../assets/manali.webp";
 import manaliinner from '../../assets/manalibg.webp';
 import spitivalley from '../../assets/spitivalley.webp';
-import { jammuKashmirImage } from "../../data/destinations";
+import { landscape_dal_lake } from "../../data/destinations";
 
 const SLIDES = [
   {
@@ -30,7 +30,7 @@ const SLIDES = [
     eyebrow: "Lakes, Meadows and Mountain Views",
     title: "Jammu & Kashmir",
     text: "Discover the landscapes of Srinagar, Gulmarg, Pahalgam and Sonamarg. Our first tour package is coming soon.",
-    image: jammuKashmirImage,
+    image: landscape_dal_lake,
     link: "/destinations/jammu-kashmir",
     ctaText: "Explore Destination",
   },
@@ -144,7 +144,7 @@ export default function Banner() {
       aria-roledescription="carousel"
       aria-label="Himalayan destinations"
     >
-      
+
       {/* Background Images */}
       {SLIDES.map((s, i) => (
         <img
@@ -154,15 +154,14 @@ export default function Banner() {
           loading={i === 0 ? "eager" : "lazy"}
           fetchPriority={i === 0 ? "high" : "auto"}
           decoding="async"
-          className={`banner-bg-image absolute inset-0 h-full w-full object-cover ${
-            i === index
+          className={`banner-bg-image absolute inset-0 h-full w-full object-cover ${i === index
               ? `banner-active ${i % 2 === 0 ? "zoom-in" : "zoom-out"}`
               : "banner-inactive"
-          }`}
+            }`}
           aria-hidden={i !== index}
         />
       ))}
-{/* <div class="absolute inset-0 bg-gradient-to-r from-[#081c2b]/85 via-[#081c2b]/70 to-transparent"></div> */}
+      {/* <div class="absolute inset-0 bg-gradient-to-r from-[#081c2b]/85 via-[#081c2b]/70 to-transparent"></div> */}
       {/* Content */}
       <div className="relative z-10 flex h-full items-center p-4">
         <div className="grid grid-cols-1 xl:grid-cols-2 max-w-[1280px] w-full flex flex-wrap items-center justify-between mx-auto p-0 md:p-4">
@@ -172,11 +171,10 @@ export default function Banner() {
             {SLIDES.map((s, i) => (
               <div
                 key={s.title}
-                className={`col-start-1 row-start-1 transition-opacity duration-700 ease-in-out ${
-                  i === index
+                className={`col-start-1 row-start-1 transition-opacity duration-700 ease-in-out ${i === index
                     ? "opacity-100"
                     : "pointer-events-none opacity-0"
-                }`}
+                  }`}
                 aria-hidden={i !== index}
                 role="group"
                 aria-roledescription="slide"
@@ -224,7 +222,7 @@ export default function Banner() {
 
           {SLIDES[index].title === "Jammu & Kashmir" && (
             <p className="absolute bottom-3 right-4 z-20 text-right text-[10px] text-white/80 md:right-8">
-              Photo: <a href="https://commons.wikimedia.org/wiki/File:Landscape_reflection_in_Dal_Lake,_Srinagar,_Kashmir,_India.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2">Kreativeart / Wikimedia Commons</a> · CC BY-SA 4.0
+              Photo: <a href="https://commons.wikimedia.org/wiki/File:Landscape_reflection_in_Dal_Lake,_Srinagar,_Kashmir,_India.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2"></a>
             </p>
           )}
 

@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 import Breadcrumbs from "../../../seo/Breadcrumbs";
-import { jammuKashmirImage } from "../../../data/destinations";
+import { landscape_dal_lake } from "../../../data/destinations";
 import TravelEnquiry from "../../TravelEnquiry";
 
 export default function JammuKashmirPackage() {
@@ -18,7 +18,7 @@ export default function JammuKashmirPackage() {
       {/* Package hero */}
       <section className="relative flex min-h-[600px] items-center overflow-hidden xl:min-h-[700px] md:min-h-[456px] ">
         <img
-          src={jammuKashmirImage}
+          src={landscape_dal_lake}
           alt="Himalayan landscape reflected in Dal Lake, Srinagar"
           fetchPriority="high"
           decoding="async"

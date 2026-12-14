@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 import Breadcrumbs from "../../seo/Breadcrumbs";
-import { jammuKashmirImage } from "../../data/destinations";
+import { landscape_dal_lake } from "../../data/destinations";
 import TravelEnquiry from "../TravelEnquiry";
 
 const highlights = [
@@ -73,7 +73,7 @@ export default function JammuKashmir() {
       {/* Destination hero */}
       <section className="relative flex min-h-[620px] items-center overflow-hidden md:min-h-[720px]">
         <img
-          src={jammuKashmirImage}
+          src={landscape_dal_lake}
           alt="A calm Dal Lake landscape with the Himalayas reflected in the water"
           fetchPriority="high"
           decoding="async"
@@ -115,16 +115,13 @@ export default function JammuKashmir() {
 
       <div className="mx-auto max-w-[1280px] px-5 pt-3 text-right md:px-10">
         <p className="text-[11px] leading-5 text-[#7a8491]">
-          Photo by{" "}
+
           <a
             href="https://commons.wikimedia.org/wiki/File:Landscape_reflection_in_Dal_Lake,_Srinagar,_Kashmir,_India.jpg"
             target="_blank"
             rel="noreferrer"
             className="underline underline-offset-2 hover:text-[#1d2d50]"
-          >
-            Kreativeart / Wikimedia Commons
-          </a>{" "}
-          · CC BY-SA 4.0
+          />
         </p>
       </div>
 

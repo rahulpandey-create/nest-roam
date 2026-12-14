@@ -156,7 +156,6 @@ const TrendingDestinations = ({ asPage = false }) => {
                     rel="noreferrer"
                     className="absolute top-2 left-2 z-30 rounded-full bg-black/60 px-2.5 py-1 text-[9px] text-white underline underline-offset-2"
                   >
-                    Photo: Kreativeart · CC BY-SA 4.0
                   </a>
                 )}
               </div>

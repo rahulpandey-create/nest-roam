@@ -14,11 +14,8 @@ import kasolImg from "../assets/kasol.webp";
 import spitiImg from "../assets/spiti.webp";
 import dharamshalasummer from "../assets/dharamshalasummer.webp";
 import aboutmcleodganj from "../assets/aboutmcleodganj.webp";
-
-// Dal Lake landscape photograph by Kreativeart, Wikimedia Commons.
-// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
-export const jammuKashmirImage =
-  "https://upload.wikimedia.org/wikipedia/commons/5/5e/Landscape_reflection_in_Dal_Lake%2C_Srinagar%2C_Kashmir%2C_India.jpg";
+import landscape_dal_lake from "../assets/Landscape_Dal_Lake.webp";
+export { landscape_dal_lake };
 
 export const destinations = [
   {
@@ -80,7 +77,7 @@ export const destinations = [
     slug: "jammu-kashmir",
     link: "/destinations/jammu-kashmir",
     description: "Alpine meadows, lakes & Himalayan views",
-    image: jammuKashmirImage,
+    image: landscape_dal_lake,
     featured: true,
   },
   { name: "Rajasthan", slug: "rajasthan", subDestinations: [] },

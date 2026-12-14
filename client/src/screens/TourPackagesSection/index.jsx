@@ -10,7 +10,7 @@ import "swiper/css/navigation";
 import manalip from '../../assets/manalip.webp';
 import shimlap from "../../assets/shimlap.webp";
 import spitip from "../../assets/spitip.webp";
-import { jammuKashmirImage } from "../../data/destinations";
+import { landscape_dal_lake } from "../../data/destinations";
 import { API } from "../../admin/adminApi";
 
 
@@ -54,7 +54,7 @@ const fallbackPackages = [
   {
     id: 5,
     title: "Jammu & Kashmir Escape",
-    image: jammuKashmirImage,
+    image: landscape_dal_lake,
     badge: "Coming Soon",
     nights: "Itinerary to be announced",
     price: null,
@@ -254,7 +254,7 @@ const TourPackagesSection = () => {
                                         )}
                                         {item.status === "coming-soon" && (
                                             <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[10px] text-white">
-                                                Photo: Kreativeart / CC BY-SA 4.0
+                                               
                                             </span>
                                         )}
 
