@@ -83,7 +83,6 @@ jobs:
           grep -qi "Sitemap:" dist/robots.txt
           grep -q 'canonical" href="https://nestroamholidays.com/blogs"' dist/blogs.html
 
-          # Verify both new destinations are included in sitemap
           grep -q 'destinations/jammu-kashmir' dist/sitemap.xml
           grep -q 'tour-packages/jammu-kashmir' dist/sitemap.xml
 
@@ -113,18 +112,64 @@ jobs:
           path: dist
 
       - name: Configure SSH
+        shell: bash
         env:
           SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
         run: |
+          set -Eeuo pipefail
+
+          : "${SSH_PRIVATE_KEY:?Missing CPANEL_SSH_KEY}"
+          : "${CPANEL_HOST:?Missing CPANEL_HOST}"
+          : "${CPANEL_PORT:?Missing CPANEL_PORT}"
+
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/nest_roam_deploy
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/nest_roam_deploy
           chmod 600 ~/.ssh/nest_roam_deploy
-          ssh-keyscan -p "${{ secrets.CPANEL_PORT }}" "${{ secrets.CPANEL_HOST }}" >> ~/.ssh/known_hosts
+
+          echo "Checking DNS resolution..."
+
+          getent ahosts "$CPANEL_HOST" >/dev/null || {
+            echo "::error::CPANEL_HOST DNS resolution failed"
+            exit 1
+          }
+
+          echo "Checking SSH port connectivity..."
+
+          timeout 10 bash -c 'exec 3<>"/dev/tcp/$1/$2"' _ "$CPANEL_HOST" "$CPANEL_PORT" || {
+            echo "::error::Cannot connect to cPanel SSH port"
+            exit 1
+          }
+
+          echo "Retrieving SSH host key..."
+
+          ssh-keyscan -T 15 -p "$CPANEL_PORT" "$CPANEL_HOST" \
+            > "$RUNNER_TEMP/cpanel_known_hosts" \
+            2> "$RUNNER_TEMP/ssh-keyscan.log" || {
+              cat "$RUNNER_TEMP/ssh-keyscan.log"
+              echo "::error::SSH host-key retrieval failed"
+              exit 1
+            }
+
+          if [[ ! -s "$RUNNER_TEMP/cpanel_known_hosts" ]]; then
+            cat "$RUNNER_TEMP/ssh-keyscan.log"
+            echo "::error::No SSH host key received"
+            exit 1
+          fi
+
+          cat "$RUNNER_TEMP/cpanel_known_hosts" >> ~/.ssh/known_hosts
+
+          echo "SSH configuration successful."
 
       - name: Upload frontend files
         run: |
           tar -czf - -C dist . | \
           ssh -i ~/.ssh/nest_roam_deploy \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
             -p "${{ secrets.CPANEL_PORT }}" \
             "${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }}" \
             'tar -xzf - -C /home/nestroamholidays/public_html'
