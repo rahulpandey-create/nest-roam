@@ -310,11 +310,7 @@ const TourPackages = () => {
                                                 {item.badge}
                                             </span>
                                         )}
-                                        {item.status === "coming-soon" && (
-                                            <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[10px] text-white">
-                                                
-                                            </span>
-                                        )}
+                                    
 
                                     </div>
 
