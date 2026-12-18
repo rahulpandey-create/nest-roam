@@ -119,7 +119,7 @@ export default function BlogArticle() {
             </span>
             <span>
               <UserRound size={15} />
-              By {blog.author_name || "Nestroam Holidays"}
+              By {blog.author_name || "Nestroam Holidays Pvt Ltd"}
             </span>
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function BlogArticle() {
 
         <aside className="blog-article-sidebar">
           <section className="blog-sidebar-cta">
-            <p className="blog-sidebar-kicker">Nestroam Holidays</p>
+            <p className="blog-sidebar-kicker">Nestroam Holidays Pvt Ltd</p>
             <h2>Make your next mountain trip happen.</h2>
             <p>
               Discover thoughtfully planned journeys, local experiences and

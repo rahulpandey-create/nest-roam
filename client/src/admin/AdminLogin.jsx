@@ -21,7 +21,7 @@ export default function AdminLogin() {
   return <main className="min-h-screen bg-slate-100 flex items-center justify-center p-5">
     <form onSubmit={submit} className="w-full max-w-md rounded-3xl bg-white p-8 shadow-xl">
       <Link to="/" className="text-sm text-slate-500">← Back to website</Link>
-      <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-lime-700">Nestroam Holidays</p>
+      <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-lime-700">Nestroam Holidays Pvt Ltd</p>
       <h1 className="mt-2 text-3xl font-bold text-slate-900">Admin sign in</h1>
       <p className="mt-2 text-sm text-slate-500">Manage tour packages and travel articles.</p>
       {error && <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}

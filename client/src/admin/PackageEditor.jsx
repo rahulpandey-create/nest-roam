@@ -148,7 +148,7 @@ export default function PackageEditor() {
         .map((value) => value.trim())
         .filter(Boolean),
       gallery: [],
-      meta_title: form.meta_title || `${form.title} | Nestroam Holidays`,
+      meta_title: form.meta_title || `${form.title} | Nestroam Holidays Pvt Ltd`,
       meta_description: form.meta_description || form.short_description,
       focus_keyword: form.focus_keyword || `${form.destination || form.title} tour package`,
     };

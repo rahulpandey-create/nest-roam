@@ -220,7 +220,7 @@ exports.create = async (req, res, next) => {
     const [result] = await db.execute(
       `INSERT INTO blogs (title, slug, excerpt, content, featured_image, featured_image_alt, category, tags, meta_title, meta_description, focus_keyword, schema_enabled, schema_mode, schema_custom_json, status, author_id, author_name, published_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [data.title, data.slug, data.excerpt, data.content, data.featured_image, data.featured_image_alt, data.category, data.tags, data.meta_title, data.meta_description, data.focus_keyword, data.schema_enabled, data.schema_mode, data.schema_custom_json == null ? null : JSON.stringify(data.schema_custom_json), data.status, req.admin?.id || null, clean(req.admin?.name || "Nestroam Holidays", 120), publishedAt]
+      [data.title, data.slug, data.excerpt, data.content, data.featured_image, data.featured_image_alt, data.category, data.tags, data.meta_title, data.meta_description, data.focus_keyword, data.schema_enabled, data.schema_mode, data.schema_custom_json == null ? null : JSON.stringify(data.schema_custom_json), data.status, req.admin?.id || null, clean(req.admin?.name || "Nestroam Holidays Pvt Ltd", 120), publishedAt]
     );
     return res.status(201).json({ success: true, id: result.insertId, message: data.status === "published" ? "Article published." : "Draft saved." });
   } catch (error) {

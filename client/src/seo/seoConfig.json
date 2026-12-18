@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "Nestroam Holidays",
+    "name": "Nestroam Holidays Pvt Ltd",
     "url": "https://nestroamholidays.com",
     "email": "nestroamholidays@gmail.com",
     "telephone": "+919671773155",
@@ -8,7 +8,7 @@
     "ogImage": "/og-image.webp",
     "locale": "en_IN",
     "areaServed": "Himachal Pradesh and Jammu & Kashmir",
-    "description": "Plan your next Himalayan trip with Nestroam Holidays. Explore journeys across Himachal Pradesh and Jammu & Kashmir, destination guides and custom tour package enquiries.",
+    "description": "Plan your next Himalayan trip with Nestroam Holidays Pvt Ltd. Explore journeys across Himachal Pradesh and Jammu & Kashmir, destination guides and custom tour package enquiries.",
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61596495820475",
       "https://www.instagram.com/nestroamholidays",
@@ -17,9 +17,9 @@
   },
   "routes": {
     "/": {
-      "title": "Himalayan Tour Packages & Travel Agency | Nestroam Holidays",
-      "description": "Explore Himachal Pradesh and Jammu & Kashmir with Nestroam Holidays. Discover destination guides, upcoming tour packages and custom trip enquiries.",
-      "ogImageAlt": "Nestroam Holidays - Himalayan destinations and tour packages",
+      "title": "Himalayan Tour Packages & Travel Agency | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Himachal Pradesh and Jammu & Kashmir with Nestroam Holidays Pvt Ltd. Discover destination guides, upcoming tour packages and custom trip enquiries.",
+      "ogImageAlt": "Nestroam Holidays Pvt Ltd - Himalayan destinations and tour packages",
       "schemaTypes": [
         "organization",
         "website"
@@ -35,9 +35,9 @@
       "h1": "Himalayan Tour Packages"
     },
     "/destinations": {
-      "title": "Himachal Pradesh & Jammu & Kashmir Destinations | Nestroam Holidays",
+      "title": "Himachal Pradesh & Jammu & Kashmir Destinations | Nestroam Holidays Pvt Ltd",
       "description": "Explore places to visit across Himachal Pradesh and Jammu & Kashmir, from Manali, Shimla and Spiti to Srinagar, Gulmarg, Pahalgam and Sonamarg.",
-      "ogImageAlt": "Himalayan destinations in Himachal Pradesh and Jammu & Kashmir - Nestroam Holidays",
+      "ogImageAlt": "Himalayan destinations in Himachal Pradesh and Jammu & Kashmir - Nestroam Holidays Pvt Ltd",
       "schemaType": "destinationCollection",
       "breadcrumbs": [
         {
@@ -53,9 +53,9 @@
       "h1": "Places to Visit in Himachal Pradesh & Jammu & Kashmir"
     },
     "/destinations/manali": {
-      "title": "Places to Visit in Manali: Travel Guide | Nestroam Holidays",
-      "description": "Top places to visit in Manali, the best time to go, how to reach and local tips. Plan your Manali trip with Nestroam Holidays and get a custom quote.",
-      "ogImageAlt": "Manali, Himachal Pradesh - Nestroam Holidays",
+      "title": "Places to Visit in Manali: Travel Guide | Nestroam Holidays Pvt Ltd",
+      "description": "Top places to visit in Manali, the best time to go, how to reach and local tips. Plan your Manali trip with Nestroam Holidays Pvt Ltd and get a custom quote.",
+      "ogImageAlt": "Manali, Himachal Pradesh - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -76,9 +76,9 @@
       "h1": "Places to Visit in Manali"
     },
     "/destinations/shimla": {
-      "title": "Places to Visit in Shimla: Travel Guide | Nestroam Holidays",
-      "description": "Explore the best places to visit in Shimla, from Mall Road to Kufri, plus the best time to visit and travel tips. Plan your Shimla trip with Nestroam Holidays.",
-      "ogImageAlt": "Shimla, Himachal Pradesh - Nestroam Holidays",
+      "title": "Places to Visit in Shimla: Travel Guide | Nestroam Holidays Pvt Ltd",
+      "description": "Explore the best places to visit in Shimla, from Mall Road to Kufri, plus the best time to visit and travel tips. Plan your Shimla trip with Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Shimla, Himachal Pradesh - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -99,9 +99,9 @@
       "h1": "Places to Visit in Shimla"
     },
     "/destinations/kasol": {
-      "title": "Kasol & Parvati Valley Travel Guide | Nestroam Holidays",
-      "description": "Plan your Kasol trip with our Parvati Valley guide: top places to visit, cafes, treks, the best time to go and how to reach. Enquire with Nestroam Holidays.",
-      "ogImageAlt": "Kasol and Parvati Valley, Himachal Pradesh - Nestroam Holidays",
+      "title": "Kasol & Parvati Valley Travel Guide | Nestroam Holidays Pvt Ltd",
+      "description": "Plan your Kasol trip with our Parvati Valley guide: top places to visit, cafes, treks, the best time to go and how to reach. Enquire with Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Kasol and Parvati Valley, Himachal Pradesh - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -122,9 +122,9 @@
       "h1": "Places to Visit in Kasol"
     },
     "/destinations/spiti": {
-      "title": "Spiti Valley Travel Guide & Route | Nestroam Holidays",
-      "description": "Your Spiti Valley travel guide: top places to visit, the best time to go, road routes and permits. Plan a safe Spiti trip with Nestroam Holidays.",
-      "ogImageAlt": "Spiti Valley, Himachal Pradesh - Nestroam Holidays",
+      "title": "Spiti Valley Travel Guide & Route | Nestroam Holidays Pvt Ltd",
+      "description": "Your Spiti Valley travel guide: top places to visit, the best time to go, road routes and permits. Plan a safe Spiti trip with Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Spiti Valley, Himachal Pradesh - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -145,9 +145,9 @@
       "h1": "Spiti Valley Travel Guide"
     },
     "/destinations/dharamshala": {
-      "title": "Places to Visit in Dharamshala: Travel Guide | Nestroam",
-      "description": "Explore the best places to visit in Dharamshala, from monasteries to the cricket stadium, plus the best time to go. Plan your trip with Nestroam Holidays.",
-      "ogImageAlt": "Dharamshala, Himachal Pradesh - Nestroam Holidays",
+      "title": "Places to Visit in Dharamshala: Travel Guide | Nestroam Holidays Pvt Ltd",
+      "description": "Explore the best places to visit in Dharamshala, from monasteries to the cricket stadium, plus the best time to go. Plan your trip with Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Dharamshala, Himachal Pradesh - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -168,9 +168,9 @@
       "h1": "Places to Visit in Dharamshala"
     },
     "/destinations/mcleod-ganj": {
-      "title": "Places to Visit in McLeod Ganj: Travel Guide | Nestroam",
-      "description": "Top places to visit in McLeod Ganj, including Bhagsu, Triund and the Dalai Lama Temple, with travel tips. Plan your McLeod Ganj trip with Nestroam Holidays.",
-      "ogImageAlt": "Mcleod Ganj, Himachal Pradesh - Nestroam Holidays",
+      "title": "Places to Visit in McLeod Ganj: Travel Guide | Nestroam Holidays Pvt Ltd",
+      "description": "Top places to visit in McLeod Ganj, including Bhagsu, Triund and the Dalai Lama Temple, with travel tips. Plan your McLeod Ganj trip with Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Mcleod Ganj, Himachal Pradesh - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -191,9 +191,9 @@
       "h1": "Places to Visit in McLeod Ganj"
     },
     "/tour-packages": {
-      "title": "Himachal Pradesh & Jammu & Kashmir Tour Packages | Nestroam Holidays",
-      "description": "Explore Nestroam Holidays tour packages across Himachal Pradesh and Jammu & Kashmir. Compare available trips and enquire about upcoming journeys.",
-      "ogImageAlt": "Himalayan tour package information - Nestroam Holidays",
+      "title": "Himachal Pradesh & Jammu & Kashmir Tour Packages | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Nestroam Holidays Pvt Ltd tour packages across Himachal Pradesh and Jammu & Kashmir. Compare available trips and enquire about upcoming journeys.",
+      "ogImageAlt": "Himalayan tour package information - Nestroam Holidays Pvt Ltd",
       "service": {
         "name": "Himachal Pradesh tour planning and package enquiries",
         "serviceType": "Travel planning and tour package enquiries"
@@ -213,9 +213,9 @@
       "h1": "Himachal & Jammu & Kashmir Tour Packages"
     },
     "/tour-packages/manali": {
-      "title": "Manali Tour Package with Itinerary | Nestroam Holidays",
-      "description": "Book a Manali tour package with a day-wise itinerary covering Solang Valley, Atal Tunnel and Old Manali. Customise it and get a quote from Nestroam Holidays.",
-      "ogImageAlt": "Manali tour package information - Nestroam Holidays",
+      "title": "Manali Tour Package with Itinerary | Nestroam Holidays Pvt Ltd",
+      "description": "Book a Manali tour package with a day-wise itinerary covering Solang Valley, Atal Tunnel and Old Manali. Customise it and get a quote from Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Manali tour package information - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -238,9 +238,9 @@
       "h1": "Manali Tour Package with Itinerary"
     },
     "/tour-packages/shimla": {
-      "title": "Shimla Kufri Tour Package with Itinerary | Nestroam Holidays",
-      "description": "Plan a Shimla Kufri tour package with a day-wise itinerary, sightseeing and flexible dates. Customise your Shimla trip and get a quote from Nestroam Holidays.",
-      "ogImageAlt": "Shimla and Kufri tour package information - Nestroam Holidays",
+      "title": "Shimla Kufri Tour Package with Itinerary | Nestroam Holidays Pvt Ltd",
+      "description": "Plan a Shimla Kufri tour package with a day-wise itinerary, sightseeing and flexible dates. Customise your Shimla trip and get a quote from Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Shimla and Kufri tour package information - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -264,9 +264,9 @@
       "h1": "Shimla Kufri Tour Package with Itinerary"
     },
     "/tour-packages/kasol": {
-      "title": "Kasol Tour Package: Parvati Valley Trip | Nestroam Holidays",
-      "description": "Explore Kasol, Manikaran and Parvati Valley with our Kasol tour package. Day-wise itinerary, flexible dates and a custom quote from Nestroam Holidays.",
-      "ogImageAlt": "Kasol tour package information - Nestroam Holidays",
+      "title": "Kasol Tour Package: Parvati Valley Trip | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Kasol, Manikaran and Parvati Valley with our Kasol tour package. Day-wise itinerary, flexible dates and a custom quote from Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Kasol tour package information - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -289,9 +289,9 @@
       "h1": "Kasol Tour Package: Parvati Valley Trip"
     },
     "/tour-packages/spiti": {
-      "title": "Spiti Valley Tour Package with Itinerary | Nestroam Holidays",
-      "description": "Book a Spiti Valley tour package covering Kaza, Key Monastery and Chandratal with a day-wise itinerary. Get a custom Spiti trip quote from Nestroam Holidays.",
-      "ogImageAlt": "Spiti Valley tour package information - Nestroam Holidays",
+      "title": "Spiti Valley Tour Package with Itinerary | Nestroam Holidays Pvt Ltd",
+      "description": "Book a Spiti Valley tour package covering Kaza, Key Monastery and Chandratal with a day-wise itinerary. Get a custom Spiti trip quote from Nestroam Holidays Pvt Ltd.",
+      "ogImageAlt": "Spiti Valley tour package information - Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -314,9 +314,9 @@
       "h1": "Spiti Valley Tour Package with Itinerary"
     },
     "/adventure": {
-      "title": "Trekking & Adventure in Himachal Pradesh | Nestroam Holidays",
-      "description": "Go trekking in Himachal Pradesh with Nestroam Holidays. Treks, camping, paragliding and rafting in Manali, Kasol and beyond. Enquire for your adventure trip.",
-      "ogImageAlt": "Adventure and trekking in Himachal Pradesh - Nestroam Holidays",
+      "title": "Trekking & Adventure in Himachal Pradesh | Nestroam Holidays Pvt Ltd",
+      "description": "Go trekking in Himachal Pradesh with Nestroam Holidays Pvt Ltd. Treks, camping, paragliding and rafting in Manali, Kasol and beyond. Enquire for your adventure trip.",
+      "ogImageAlt": "Adventure and trekking in Himachal Pradesh - Nestroam Holidays Pvt Ltd",
       "service": {
         "name": "Adventure and trekking travel enquiries in Himachal Pradesh",
         "serviceType": "Adventure travel and trekking enquiries"
@@ -338,9 +338,9 @@
       "h1": "Trekking in Himachal Pradesh"
     },
     "/about": {
-      "title": "About Us | Himalayan Travel Company | Nestroam Holidays",
-      "description": "Meet Nestroam Holidays, a travel company planning thoughtful journeys across Himachal Pradesh and Jammu & Kashmir, with a focus on local experiences and flexible travel.",
-      "ogImageAlt": "About Nestroam Holidays - Himalayan travel planning",
+      "title": "About Us | Himalayan Travel Company | Nestroam Holidays Pvt Ltd",
+      "description": "Meet Nestroam Holidays Pvt Ltd, a travel company planning thoughtful journeys across Himachal Pradesh and Jammu & Kashmir, with a focus on local experiences and flexible travel.",
+      "ogImageAlt": "About Nestroam Holidays Pvt Ltd - Himalayan travel planning",
       "schemaType": "about",
       "breadcrumbs": [
         {
@@ -356,9 +356,9 @@
       "h1": "Himalayan Travel Company"
     },
     "/contact": {
-      "title": "Contact Us | Himachal & Jammu & Kashmir Trips | Nestroam Holidays",
-      "description": "Contact Nestroam Holidays to plan a Himachal Pradesh or Jammu & Kashmir trip. Call, WhatsApp or send an enquiry about available and upcoming tour packages.",
-      "ogImageAlt": "Contact Nestroam Holidays for Himalayan trip enquiries",
+      "title": "Contact Us | Himachal & Jammu & Kashmir Trips | Nestroam Holidays Pvt Ltd",
+      "description": "Contact Nestroam Holidays Pvt Ltd to plan a Himachal Pradesh or Jammu & Kashmir trip. Call, WhatsApp or send an enquiry about available and upcoming tour packages.",
+      "ogImageAlt": "Contact Nestroam Holidays Pvt Ltd for Himalayan trip enquiries",
       "schemaType": "contact",
       "breadcrumbs": [
         {
@@ -374,9 +374,9 @@
       "h1": "Himachal and Jammu & Kashmir Travel Enquiries"
     },
     "/blogs": {
-      "title": "Himachal Travel Blog: Tips & Guides | Nestroam Holidays",
-      "description": "Read the Nestroam Holidays travel blog for Himachal trip ideas, itineraries, best time to visit guides and packing tips for Manali, Shimla, Kasol and Spiti.",
-      "ogImageAlt": "Travel stories and destination guides from Nestroam Holidays",
+      "title": "Himachal Travel Blog: Tips & Guides | Nestroam Holidays Pvt Ltd",
+      "description": "Read the Nestroam Holidays Pvt Ltd travel blog for Himachal trip ideas, itineraries, best time to visit guides and packing tips for Manali, Shimla, Kasol and Spiti.",
+      "ogImageAlt": "Travel stories and destination guides from Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",
@@ -392,8 +392,8 @@
       "h1": "Himachal Travel Blog: Tips & Guides"
     },
     "/destinations/jammu-kashmir": {
-      "title": "Places to Visit in Jammu & Kashmir | Travel Guide | Nestroam Holidays",
-      "description": "Explore Jammu & Kashmir with Nestroam Holidays. Discover Srinagar, Dal Lake, Gulmarg, Pahalgam and Sonamarg, and enquire about our upcoming tour package.",
+      "title": "Places to Visit in Jammu & Kashmir | Travel Guide | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Jammu & Kashmir with Nestroam Holidays Pvt Ltd. Discover Srinagar, Dal Lake, Gulmarg, Pahalgam and Sonamarg, and enquire about our upcoming tour package.",
       "ogImageAlt": "Dal Lake and Himalayan mountain landscape in Jammu & Kashmir",
       "breadcrumbs": [
         {
@@ -416,9 +416,9 @@
       "h1": "Places to Visit in Jammu & Kashmir"
     },
     "/tour-packages/jammu-kashmir": {
-      "title": "Jammu & Kashmir Tour Package | Coming Soon | Nestroam Holidays",
-      "description": "The Jammu & Kashmir Escape tour package from Nestroam Holidays is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
-      "ogImageAlt": "Jammu & Kashmir tour package - coming soon from Nestroam Holidays",
+      "title": "Jammu & Kashmir Tour Package | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "The Jammu & Kashmir Escape tour package from Nestroam Holidays Pvt Ltd is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
+      "ogImageAlt": "Jammu & Kashmir tour package - coming soon from Nestroam Holidays Pvt Ltd",
       "breadcrumbs": [
         {
           "name": "Home",

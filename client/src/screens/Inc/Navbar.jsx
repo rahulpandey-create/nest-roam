@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import nestroamlogo from "../../assets/nestroam-logo.webp";
+import nestroamlogo from "../../assets/nestroam-logo.png";
 import whatsapp from "../../assets/whatsapp.svg";
 import arrowright from "../../assets/arrowright.svg";
 
@@ -143,7 +143,7 @@ const Navbar = () => {
             <Link to="/" className="flex items-center mr-auto">
               <img
                 src={nestroamlogo}
-                alt="Nestroam Holidays logo"
+                alt="Nestroam Holidays Pvt Ltd logo"
                 width={238}
                 height={236}
                 decoding="async"

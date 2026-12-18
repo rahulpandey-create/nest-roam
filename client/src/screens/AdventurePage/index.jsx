@@ -364,7 +364,7 @@ const AdventuresPage = () => {
 
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(
-                      `Hi Nestroam Holidays, I am interested in ${item.title}. Please share more details.`
+                      `Hi Nestroam Holidays Pvt Ltd, I am interested in ${item.title}. Please share more details.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

@@ -26,7 +26,7 @@ const blog = buildBlogSchema({
   title: "Test travel article",
   slug: "test-travel-article",
   excerpt: "A test description",
-  author_name: "Nestroam Holidays",
+  author_name: "Nestroam Holidays Pvt Ltd",
   featured_image: "/uploads/blogs/test.webp",
   tags: ["Manali", "Travel"],
 }, `${seoConfig.site.url}/blogs/test-travel-article`, {

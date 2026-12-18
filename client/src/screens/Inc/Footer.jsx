@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import footerlogo from '../../assets/footerlogo.webp';
+import footerlogo from '../../assets/footerlogo.png';
 import footerbg from '../../assets/footerbg.webp';
 import FloatingContact from "../FloatingContact";
 
@@ -63,7 +63,7 @@ const Footer = () => {
             <div className="mb-10 flex items-center gap-4">
               <img
                 src={footerlogo}
-                alt="Nestroam Holidays"
+                alt="Nestroam Holidays Pvt Ltd Logo"
               />
             </div>
 

@@ -7,9 +7,9 @@ export function normalizeSeoPath(pathname = "/") {
 }
 
 const fallbackSeoPage = {
-  title: "Page Not Found | Nestroam Holidays",
-  description: "The requested page could not be found on Nestroam Holidays.",
-  ogImageAlt: "Nestroam Holidays",
+  title: "Page Not Found | Nestroam Holidays Pvt Ltd",
+  description: "The requested page could not be found on Nestroam Holidays Pvt Ltd.",
+  ogImageAlt: "Nestroam Holidays Pvt Ltd",
 };
 
 export function getSeoPage(pathname = "/") {

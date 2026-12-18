@@ -142,7 +142,7 @@ export default function JammuKashmir() {
               surroundings of Pahalgam and Sonamarg.
             </p>
             <p className="mt-4 max-w-[720px] text-[16px] leading-8 text-[#555b64]">
-              Nestroam Holidays is preparing its first Jammu &amp; Kashmir tour
+              Nestroam Holidays Pvt Ltd is preparing its first Jammu &amp; Kashmir tour
               package. The itinerary, travel dates and pricing will be shared
               once the package is ready.
             </p>
@@ -152,7 +152,7 @@ export default function JammuKashmir() {
             <div className="rounded-[28px] bg-[#f5f6f7] p-6 sm:p-8 md:rounded-[36px]">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm font-semibold uppercase tracking-[0.16em] text-[#6f7b8a]">
-                  Nestroam Holidays
+                  Nestroam Holidays Pvt Ltd
                 </span>
                 <span className="rounded-full bg-[#fff3d7] px-4 py-2 text-xs font-bold text-[#8b641d]">
                   Coming Soon

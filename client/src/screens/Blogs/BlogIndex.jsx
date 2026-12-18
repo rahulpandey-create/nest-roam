@@ -201,7 +201,7 @@ export default function BlogIndex() {
                       <span><Clock3 size={14} />{blog.read_time || 1} min read</span>
                     </div>
                     <h3><Link to={`/blogs/${blog.slug}`}>{blog.title}</Link></h3>
-                    <p>{blog.excerpt || "Explore this story from Nestroam Holidays."}</p>
+                    <p>{blog.excerpt || "Explore this story from Nestroam Holidays Pvt Ltd."}</p>
                     <Link to={`/blogs/${blog.slug}`} className="blog-read-link">
                       Read article <ArrowRight size={16} />
                     </Link>

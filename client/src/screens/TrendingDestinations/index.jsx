@@ -149,7 +149,7 @@ const TrendingDestinations = ({ asPage = false }) => {
                     />
                   </div>
                 </Link>
-                {destination.slug === "jammu-kashmir" && (
+                {/* {destination.slug === "jammu-kashmir" && (
                   <a
                     href="https://commons.wikimedia.org/wiki/File:Landscape_reflection_in_Dal_Lake,_Srinagar,_Kashmir,_India.jpg"
                     target="_blank"
@@ -157,7 +157,7 @@ const TrendingDestinations = ({ asPage = false }) => {
                     className="absolute top-2 left-2 z-30 rounded-full bg-black/60 px-2.5 py-1 text-[9px] text-white underline underline-offset-2"
                   >
                   </a>
-                )}
+                )} */}
               </div>
             ))}
           </div>

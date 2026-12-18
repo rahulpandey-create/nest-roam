@@ -64,7 +64,7 @@ export default function SEO() {
     let active = true;
     if (pathname.startsWith("/admin")) {
       const isLoginPage = pathname === "/admin/login";
-      document.title = isLoginPage ? "Admin Login | Nestroam Holidays" : "Content Management | Nestroam Holidays";
+      document.title = isLoginPage ? "Admin Login | Nestroam Holidays Pvt Ltd" : "Content Management | Nestroam Holidays Pvt Ltd";
       upsertMeta('meta[name="robots"]', { name: "robots" }, "noindex, nofollow");
       upsertCanonical(null);
       updateStructuredData(pathname);
@@ -74,11 +74,11 @@ export default function SEO() {
     const normalizedPath = normalizeSeoPath(pathname);
     const blogMatch = normalizedPath.match(/^\/blogs\/([^/]+)$/);
     if (blogMatch) {
-      document.title = "Travel Article | Nestroam Holidays";
+      document.title = "Travel Article | Nestroam Holidays Pvt Ltd";
       upsertMeta('meta[name="robots"]', { name: "robots" }, siteIndexable ? "index, follow" : "noindex, follow");
       updateSocialMeta({
         title: document.title,
-        description: "Travel stories and destination inspiration from Nestroam Holidays.",
+        description: "Travel stories and destination inspiration from Nestroam Holidays Pvt Ltd.",
         canonicalUrl: `${seoConfig.site.url}${normalizedPath}`,
         image: `${seoConfig.site.url}${seoConfig.site.ogImage}`,
         type: "article",
@@ -93,8 +93,8 @@ export default function SEO() {
         })
         .then((blog) => {
           if (!active) return;
-          const title = blog.meta_title || `${blog.title} | Nestroam Holidays`;
-          const description = blog.meta_description || blog.excerpt || "Read this travel article from Nestroam Holidays.";
+          const title = blog.meta_title || `${blog.title} | Nestroam Holidays Pvt Ltd`;
+          const description = blog.meta_description || blog.excerpt || "Read this travel article from Nestroam Holidays Pvt Ltd.";
           const canonicalUrl = `${seoConfig.site.url}/blogs/${blog.slug}`;
           const image = absoluteImage(blog.featured_image);
           document.title = title;
@@ -107,7 +107,7 @@ export default function SEO() {
         })
         .catch(() => {
           if (!active) return;
-          document.title = "Article Not Found | Nestroam Holidays";
+          document.title = "Article Not Found | Nestroam Holidays Pvt Ltd";
           upsertMeta('meta[name="robots"]', { name: "robots" }, "noindex, nofollow");
           upsertCanonical(null);
           renderStructuredData(null);

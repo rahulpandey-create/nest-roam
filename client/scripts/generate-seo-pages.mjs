@@ -85,7 +85,7 @@ function buildPrerenderedBody(page) {
       <h1>${escapeHtml(heading)}</h1>
       <p>${escapeHtml(intro)}</p>
       <a href="/contact">
-        Plan your Himalayan trip with Nestroam Holidays
+        Plan your Himalayan trip with Nestroam Holidays Pvt Ltd
       </a>
     </main>
   `;
@@ -201,7 +201,7 @@ for (const [route, page] of Object.entries(seoConfig.routes)) {
 const notFoundHead = [
   `<title>Page Not Found | ${escapeHtml(site.name)}</title>`,
 
-  `<meta name="description" content="The page you requested could not be found. Explore Nestroam Holidays or contact us for travel enquiries." />`,
+  `<meta name="description" content="The page you requested could not be found. Explore Nestroam Holidays Pvt Ltd or contact us for travel enquiries." />`,
 
   `<meta name="robots" content="noindex, nofollow" />`,
 ].join("\n    ");

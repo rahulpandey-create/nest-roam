@@ -38,8 +38,8 @@ function setCanonical(url) {
 }
 
 function setPackageSeo(item, slug) {
-  const title = item.meta_title?.trim() || `${item.title} | Nestroam Holidays`;
-  const description = item.meta_description?.trim() || item.short_description?.trim() || item.description?.trim() || `Explore ${item.title} with Nestroam Holidays.`;
+  const title = item.meta_title?.trim() || `${item.title} | Nestroam Holidays Pvt Ltd`;
+  const description = item.meta_description?.trim() || item.short_description?.trim() || item.description?.trim() || `Explore ${item.title} with Nestroam Holidays Pvt Ltd.`;
   const canonical = absolute(`/tour-packages/${encodeURIComponent(slug)}`);
   const image = packageImageUrl(item.cover_image);
   document.title = title;
@@ -61,7 +61,7 @@ function setPackageSeo(item, slug) {
 }
 
 function setLoadingSeo(slug) {
-  document.title = "Tour package | Nestroam Holidays";
+  document.title = "Tour package | Nestroam Holidays Pvt Ltd";
   setMeta('meta[name="robots"]', { name: "robots" }, "noindex, follow");
   setCanonical(absolute(`/tour-packages/${encodeURIComponent(slug)}`));
   renderStructuredData(null);
@@ -110,7 +110,7 @@ export default function DynamicPackage() {
       .catch((fetchError) => {
         if (active) {
           setError(fetchError.message);
-          document.title = "Package Not Found | Nestroam Holidays";
+          document.title = "Package Not Found | Nestroam Holidays Pvt Ltd";
           renderStructuredData(null);
           setMeta(
             'meta[name="robots"]',
@@ -129,7 +129,7 @@ export default function DynamicPackage() {
   }, [slug, navigate]);
 
   if (loading) return <main className="grid min-h-[60vh] place-items-center px-5"><p className="text-sm text-slate-500" role="status">Loading tour details…</p></main>;
-  if (error || !item) return <main className="grid min-h-[60vh] place-items-center px-5 text-center"><div className="max-w-lg"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#719f18]">Nestroam Holidays</p><h1 className="mt-3 text-3xl font-bold text-[#1d2d50]">Package unavailable</h1><p className="mt-3 text-slate-600">{error || "This tour package could not be found."}</p><Link to="/tour-packages" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1d2d50] px-6 py-3 font-semibold text-white">Browse packages <ArrowRight size={17} /></Link></div></main>;
+  if (error || !item) return <main className="grid min-h-[60vh] place-items-center px-5 text-center"><div className="max-w-lg"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#719f18]">Nestroam Holidays Pvt Ltd</p><h1 className="mt-3 text-3xl font-bold text-[#1d2d50]">Package unavailable</h1><p className="mt-3 text-slate-600">{error || "This tour package could not be found."}</p><Link to="/tour-packages" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1d2d50] px-6 py-3 font-semibold text-white">Browse packages <ArrowRight size={17} /></Link></div></main>;
 
   const image = packageImageUrl(item.cover_image);
   const hasPrice = item.price !== null && item.price !== undefined && item.price !== "" && Number.isFinite(Number(item.price));

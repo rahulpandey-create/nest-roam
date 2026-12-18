@@ -116,7 +116,7 @@ const About = () => {
                                    <div className="relative z-10 text-center px-5 max-w-[900px] mx-auto mt-[265px] mb-[100px]">
                
                                        <p className="text-[20px] font-light mb-3 md:mb-5 text-white mt-20">
-                                           Welcome To Nestroam Holidays
+                                           Welcome To Nestroam Holidays Pvt Ltd
                                        </p>
                
                                        <h1 className="fontsylegilda leading-12.5 sm:leading-18.5 text-white mb-5">
@@ -124,7 +124,7 @@ const About = () => {
                                        </h1>
                
                                        <p className="mt-3 md:mt-1 max-w-xl mx-auto text-[16px] font-light leading-relaxed text-white/90 text-center">
-                                           We believe every journey has a story. Discover beautiful destinations, meaningful experiences and unforgettable moments with Nestroam Holidays.
+                                           We believe every journey has a story. Discover beautiful destinations, meaningful experiences and unforgettable moments with Nestroam Holidays Pvt Ltd.
                                        </p>
                
                                        <div className="flex justify-center mt-7">
@@ -197,7 +197,7 @@ const About = () => {
               About Nestroam
             </span>
             <h2 class="text-[32px] sm:text-[36px] md:text-[36px] leading-tight font-bold text-[#1d2d50]">We Make Every Journey Worth Remembering</h2>
-            <p class="text-[#414141] leading-[1.55] mt-3  md:mt-7">Nestroam Holidays is a travel company built around the idea
+            <p class="text-[#414141] leading-[1.55] mt-3  md:mt-7">Nestroam Holidays Pvt Ltd is a travel company built around the idea
               that travelling should be more than just visiting places.
               It should be about experiences, connections and memories
               that last a lifetime.</p>
@@ -432,7 +432,7 @@ const About = () => {
 
           <img
             src={manalip}
-            alt="Explore the mountains with Nestroam Holidays"
+            alt="Explore the mountains with Nestroam Holidays Pvt Ltd"
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover "
           />

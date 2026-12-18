@@ -22,7 +22,7 @@ for (const [route, page] of Object.entries(seoConfig.routes)) {
     `SEO H1 should include the focus keyword: ${route}`,
   );
 }
-assert.equal(seoConfig.routes["/blogs"].title, "Himachal Travel Blog: Tips & Guides | Nestroam Holidays");
+assert.equal(seoConfig.routes["/blogs"].title, "Himachal Travel Blog: Tips & Guides | Nestroam Holidays Pvt Ltd");
 assert.equal(seoConfig.routes["/blogs"].focusKeyword, "Himachal travel blog");
 
 const rewriteRules = await readFile(new URL("../public/.htaccess", import.meta.url), "utf8");

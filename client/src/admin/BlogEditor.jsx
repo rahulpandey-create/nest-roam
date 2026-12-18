@@ -147,7 +147,7 @@ export default function BlogEditor() {
       ...form,
       status: nextStatus,
       slug: slugify(form.slug || form.title),
-      meta_title: form.meta_title?.trim() || `${form.title.trim()} | Nestroam Holidays`,
+      meta_title: form.meta_title?.trim() || `${form.title.trim()} | Nestroam Holidays Pvt Ltd`,
       meta_description: form.meta_description?.trim() || form.excerpt.trim(),
       focus_keyword: form.focus_keyword?.trim() || form.title.trim().toLowerCase(),
     };
