@@ -68,6 +68,12 @@ jobs:
           test -f dist/destinations/dharamshala.html
           test -f dist/destinations/mcleod-ganj.html
           test -f dist/destinations/jammu-kashmir.html
+          test -f dist/destinations/rajasthan.html
+          test -f dist/destinations/uttarakhand.html
+          test -f dist/destinations/leh-ladakh.html
+          test -f dist/destinations/sikkim.html
+          test -f dist/destinations/kerala.html
+          test -f dist/destinations/goa.html
 
           test -f dist/tour-packages.html
           test -f dist/tour-packages/manali.html
@@ -75,6 +81,12 @@ jobs:
           test -f dist/tour-packages/kasol.html
           test -f dist/tour-packages/spiti.html
           test -f dist/tour-packages/jammu-kashmir.html
+          test -f dist/tour-packages/rajasthan.html
+          test -f dist/tour-packages/uttarakhand.html
+          test -f dist/tour-packages/leh-ladakh.html
+          test -f dist/tour-packages/sikkim.html
+          test -f dist/tour-packages/kerala.html
+          test -f dist/tour-packages/goa.html
 
           test -f dist/adventure.html
           test -f dist/blogs.html
@@ -85,6 +97,18 @@ jobs:
 
           grep -q 'destinations/jammu-kashmir' dist/sitemap.xml
           grep -q 'tour-packages/jammu-kashmir' dist/sitemap.xml
+          grep -q 'destinations/rajasthan' dist/sitemap.xml
+          grep -q 'tour-packages/goa' dist/sitemap.xml
+          grep -q 'tour-packages/rajasthan' dist/sitemap.xml
+          grep -q 'destinations/uttarakhand' dist/sitemap.xml
+          grep -q 'tour-packages/uttarakhand' dist/sitemap.xml
+          grep -q 'destinations/leh-ladakh' dist/sitemap.xml
+          grep -q 'tour-packages/leh-ladakh' dist/sitemap.xml
+          grep -q 'destinations/sikkim' dist/sitemap.xml
+          grep -q 'tour-packages/sikkim' dist/sitemap.xml
+          grep -q 'destinations/kerala' dist/sitemap.xml
+          grep -q 'tour-packages/kerala' dist/sitemap.xml
+          grep -q 'destinations/goa' dist/sitemap.xml
 
           echo "Frontend build verification successful."
 

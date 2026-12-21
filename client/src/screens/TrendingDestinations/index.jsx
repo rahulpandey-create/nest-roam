@@ -8,6 +8,7 @@ import { featuredDestinations } from "../../data/destinations";
 const homepageFeaturedDestinations = [
   ...featuredDestinations.filter((destination) => destination.slug !== "jammu-kashmir").slice(0, 3),
   ...featuredDestinations.filter((destination) => destination.slug === "jammu-kashmir"),
+  ...featuredDestinations.filter((destination) => destination.status === "coming-soon").slice(0, 3),
 ];
 
 const TrendingDestinations = ({ asPage = false }) => {
@@ -116,17 +117,23 @@ const TrendingDestinations = ({ asPage = false }) => {
                   className="relative group h-[420px] md:h-[460px] overflow-hidden rounded-[28px] block"
                 >
                 {/* Background Image */}
-                <img
-                  src={destination.image}
-                  alt={destination.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                />
+                {destination.image ? (
+                  <img
+                    src={destination.image}
+                    alt={destination.name}
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = manalip; }}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(143,195,31,0.38),transparent_42%),linear-gradient(135deg,#142844,#36556a)] transition-transform duration-700 ease-out group-hover:scale-110" />
+                )}
 
                 {/* Image Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 
                 {/* Destination Content */}
                 <div className="absolute bottom-0 left-0 right-0 z-10 p-6 pb-10 text-white pr-16">
+                  {destination.status === "coming-soon" && <span className="mb-2 inline-flex rounded-full bg-[#fff3d7] px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#805d1b]">Coming Soon</span>}
                   <h3 className="text-[20px] md:text-[20px] font-semibold mb-1 leading-tight">
                     {destination.name}
                   </h3>

@@ -11,6 +11,7 @@ import manalip from '../../assets/manalip.webp';
 import shimlap from "../../assets/shimlap.webp";
 import spitip from "../../assets/spitip.webp";
 import { landscape_dal_lake } from "../../data/destinations";
+import { comingSoonDestinations } from "../../data/comingSoonDestinations";
 import { API } from "../../admin/adminApi";
 
 
@@ -61,6 +62,16 @@ const fallbackPackages = [
     status: "coming-soon",
     link: "/tour-packages/jammu-kashmir",
   },
+  ...comingSoonDestinations.map((destination, index) => ({
+    id: `coming-soon-${destination.slug}`,
+    title: `${destination.name} Escape`,
+    image: destination.heroImage,
+    badge: "Coming Soon",
+    nights: "Itinerary to be announced",
+    price: null,
+    status: "coming-soon",
+    link: `/tour-packages/${destination.slug}`,
+  })),
 ];
 
 
@@ -77,7 +88,7 @@ const TourPackagesSection = () => {
             .then((data) => {
                 if (!active || !Array.isArray(data.packages) || data.packages.length === 0) return;
                 const managed = data.packages
-                    .filter((item) => item.slug !== "jammu-kashmir")
+                    .filter((item) => !["jammu-kashmir", "rajasthan", "uttarakhand", "leh-ladakh", "sikkim", "kerala", "goa"].includes(item.slug))
                     .map((item) => ({
                     id: `managed-${item.id}`,
                     title: item.title,
@@ -244,6 +255,7 @@ const TourPackagesSection = () => {
 
                                         <img
                                             src={item.image}
+                                            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = manalip; }}
                                             alt={item.title}
                                         />
 

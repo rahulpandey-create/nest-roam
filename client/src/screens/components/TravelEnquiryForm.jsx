@@ -171,6 +171,12 @@ const TravelEnquiryForm = ({
             <option value="Kasol">Kasol</option>
             <option value="Spiti">Spiti Valley</option>
             <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+            <option value="Leh Ladakh">Leh Ladakh</option>
+            <option value="Sikkim">Sikkim</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Goa">Goa</option>
             <option value="custom">Enter Custom Destination</option>
 
           </select>

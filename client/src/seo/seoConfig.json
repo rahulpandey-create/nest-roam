@@ -440,6 +440,306 @@
       "destinationRegion": "Jammu and Kashmir",
       "focusKeyword": "Jammu & Kashmir tour package",
       "h1": "Jammu & Kashmir Tour Package"
+    },
+    "/destinations/rajasthan": {
+      "title": "Rajasthan Travel Guide | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Rajasthan with Nestroam Holidays Pvt Ltd. Discover royal heritage, desert landscapes and upcoming travel experiences.",
+      "ogImageAlt": "Rajasthan travel destination - Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Destinations",
+          "path": "/destinations"
+        },
+        {
+          "name": "Rajasthan",
+          "path": "/destinations/rajasthan"
+        }
+      ],
+      "schemaType": "destination",
+      "entityName": "Rajasthan",
+      "regionName": "North-west India",
+      "focusKeyword": "places to visit in Rajasthan",
+      "h1": "Places to Visit in Rajasthan"
+    },
+    "/tour-packages/rajasthan": {
+      "title": "Rajasthan Tour Package | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "The Rajasthan Escape tour package from Nestroam Holidays Pvt Ltd is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
+      "ogImageAlt": "Rajasthan tour package - coming soon from Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Tour Packages",
+          "path": "/tour-packages"
+        },
+        {
+          "name": "Rajasthan Escape",
+          "path": "/tour-packages/rajasthan"
+        }
+      ],
+      "schemaType": "tourPackage",
+      "entityName": "Rajasthan Escape",
+      "destinationName": "Rajasthan",
+      "destinationSlug": "rajasthan",
+      "destinationRegion": "North-west India",
+      "focusKeyword": "Rajasthan tour package",
+      "h1": "Rajasthan Tour Package"
+    },
+    "/destinations/uttarakhand": {
+      "title": "Uttarakhand Travel Guide | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Uttarakhand with Nestroam Holidays Pvt Ltd. Discover mountain towns, river valleys and upcoming Himalayan journeys.",
+      "ogImageAlt": "Uttarakhand travel destination - Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Destinations",
+          "path": "/destinations"
+        },
+        {
+          "name": "Uttarakhand",
+          "path": "/destinations/uttarakhand"
+        }
+      ],
+      "schemaType": "destination",
+      "entityName": "Uttarakhand",
+      "regionName": "Indian Himalayas",
+      "focusKeyword": "places to visit in Uttarakhand",
+      "h1": "Places to Visit in Uttarakhand"
+    },
+    "/tour-packages/uttarakhand": {
+      "title": "Uttarakhand Tour Package | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "The Uttarakhand Escape tour package from Nestroam Holidays Pvt Ltd is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
+      "ogImageAlt": "Uttarakhand tour package - coming soon from Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Tour Packages",
+          "path": "/tour-packages"
+        },
+        {
+          "name": "Uttarakhand Escape",
+          "path": "/tour-packages/uttarakhand"
+        }
+      ],
+      "schemaType": "tourPackage",
+      "entityName": "Uttarakhand Escape",
+      "destinationName": "Uttarakhand",
+      "destinationSlug": "uttarakhand",
+      "destinationRegion": "Indian Himalayas",
+      "focusKeyword": "Uttarakhand tour package",
+      "h1": "Uttarakhand Tour Package"
+    },
+    "/destinations/leh-ladakh": {
+      "title": "Leh Ladakh Travel Guide | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Leh Ladakh with Nestroam Holidays Pvt Ltd. Discover high-altitude lakes, mountain passes and upcoming journeys.",
+      "ogImageAlt": "Leh Ladakh travel destination - Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Destinations",
+          "path": "/destinations"
+        },
+        {
+          "name": "Leh Ladakh",
+          "path": "/destinations/leh-ladakh"
+        }
+      ],
+      "schemaType": "destination",
+      "entityName": "Leh Ladakh",
+      "regionName": "Trans-Himalayan region",
+      "focusKeyword": "places to visit in Leh Ladakh",
+      "h1": "Places to Visit in Leh Ladakh"
+    },
+    "/tour-packages/leh-ladakh": {
+      "title": "Leh Ladakh Tour Package | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "The Leh Ladakh Escape tour package from Nestroam Holidays Pvt Ltd is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
+      "ogImageAlt": "Leh Ladakh tour package - coming soon from Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Tour Packages",
+          "path": "/tour-packages"
+        },
+        {
+          "name": "Leh Ladakh Escape",
+          "path": "/tour-packages/leh-ladakh"
+        }
+      ],
+      "schemaType": "tourPackage",
+      "entityName": "Leh Ladakh Escape",
+      "destinationName": "Leh Ladakh",
+      "destinationSlug": "leh-ladakh",
+      "destinationRegion": "Trans-Himalayan region",
+      "focusKeyword": "Leh Ladakh tour package",
+      "h1": "Leh Ladakh Tour Package"
+    },
+    "/destinations/sikkim": {
+      "title": "Sikkim Travel Guide | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Sikkim with Nestroam Holidays Pvt Ltd. Discover Himalayan valleys, mountain viewpoints and upcoming travel experiences.",
+      "ogImageAlt": "Sikkim travel destination - Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Destinations",
+          "path": "/destinations"
+        },
+        {
+          "name": "Sikkim",
+          "path": "/destinations/sikkim"
+        }
+      ],
+      "schemaType": "destination",
+      "entityName": "Sikkim",
+      "regionName": "Eastern Himalayas",
+      "focusKeyword": "places to visit in Sikkim",
+      "h1": "Places to Visit in Sikkim"
+    },
+    "/tour-packages/sikkim": {
+      "title": "Sikkim Tour Package | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "The Sikkim Escape tour package from Nestroam Holidays Pvt Ltd is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
+      "ogImageAlt": "Sikkim tour package - coming soon from Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Tour Packages",
+          "path": "/tour-packages"
+        },
+        {
+          "name": "Sikkim Escape",
+          "path": "/tour-packages/sikkim"
+        }
+      ],
+      "schemaType": "tourPackage",
+      "entityName": "Sikkim Escape",
+      "destinationName": "Sikkim",
+      "destinationSlug": "sikkim",
+      "destinationRegion": "Eastern Himalayas",
+      "focusKeyword": "Sikkim tour package",
+      "h1": "Sikkim Tour Package"
+    },
+    "/destinations/kerala": {
+      "title": "Kerala Travel Guide | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Kerala with Nestroam Holidays Pvt Ltd. Discover backwaters, green hills and upcoming coastal journeys.",
+      "ogImageAlt": "Kerala travel destination - Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Destinations",
+          "path": "/destinations"
+        },
+        {
+          "name": "Kerala",
+          "path": "/destinations/kerala"
+        }
+      ],
+      "schemaType": "destination",
+      "entityName": "Kerala",
+      "regionName": "South-west India",
+      "focusKeyword": "places to visit in Kerala",
+      "h1": "Places to Visit in Kerala"
+    },
+    "/tour-packages/kerala": {
+      "title": "Kerala Tour Package | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "The Kerala Escape tour package from Nestroam Holidays Pvt Ltd is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
+      "ogImageAlt": "Kerala tour package - coming soon from Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Tour Packages",
+          "path": "/tour-packages"
+        },
+        {
+          "name": "Kerala Escape",
+          "path": "/tour-packages/kerala"
+        }
+      ],
+      "schemaType": "tourPackage",
+      "entityName": "Kerala Escape",
+      "destinationName": "Kerala",
+      "destinationSlug": "kerala",
+      "destinationRegion": "South-west India",
+      "focusKeyword": "Kerala tour package",
+      "h1": "Kerala Tour Package"
+    },
+    "/destinations/goa": {
+      "title": "Goa Travel Guide | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "Explore Goa with Nestroam Holidays Pvt Ltd. Discover coastal escapes, heritage quarters and upcoming travel experiences.",
+      "ogImageAlt": "Goa travel destination - Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Destinations",
+          "path": "/destinations"
+        },
+        {
+          "name": "Goa",
+          "path": "/destinations/goa"
+        }
+      ],
+      "schemaType": "destination",
+      "entityName": "Goa",
+      "regionName": "Western coast of India",
+      "focusKeyword": "places to visit in Goa",
+      "h1": "Places to Visit in Goa"
+    },
+    "/tour-packages/goa": {
+      "title": "Goa Tour Package | Coming Soon | Nestroam Holidays Pvt Ltd",
+      "description": "The Goa Escape tour package from Nestroam Holidays Pvt Ltd is coming soon. Itinerary, travel dates and pricing will be announced. Register your interest.",
+      "ogImageAlt": "Goa tour package - coming soon from Nestroam Holidays Pvt Ltd",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Tour Packages",
+          "path": "/tour-packages"
+        },
+        {
+          "name": "Goa Escape",
+          "path": "/tour-packages/goa"
+        }
+      ],
+      "schemaType": "tourPackage",
+      "entityName": "Goa Escape",
+      "destinationName": "Goa",
+      "destinationSlug": "goa",
+      "destinationRegion": "Western coast of India",
+      "focusKeyword": "Goa tour package",
+      "h1": "Goa Tour Package"
     }
   }
 }

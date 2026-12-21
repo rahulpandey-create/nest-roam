@@ -15,6 +15,7 @@ import spitiImg from "../assets/spiti.webp";
 import dharamshalasummer from "../assets/dharamshalasummer.webp";
 import aboutmcleodganj from "../assets/aboutmcleodganj.webp";
 import landscape_dal_lake from "../assets/Landscape_Dal_Lake.webp";
+import { comingSoonDestinations } from "./comingSoonDestinations";
 export { landscape_dal_lake };
 
 export const destinations = [
@@ -80,12 +81,15 @@ export const destinations = [
     image: landscape_dal_lake,
     featured: true,
   },
-  { name: "Rajasthan", slug: "rajasthan", subDestinations: [] },
-  { name: "Uttarakhand", slug: "uttarakhand", subDestinations: [] },
-  { name: "Leh Ladakh", slug: "leh-ladakh", subDestinations: [] },
-  { name: "Sikkim", slug: "sikkim", subDestinations: [] },
-  { name: "Kerala", slug: "kerala", subDestinations: [] },
-  { name: "Goa", slug: "goa", subDestinations: [] },
+  ...comingSoonDestinations.map((destination) => ({
+    name: destination.name,
+    slug: destination.slug,
+    link: `/destinations/${destination.slug}`,
+    description: destination.tagline,
+    image: destination.heroImage,
+    status: "coming-soon",
+    featured: true,
+  })),
 ];
 
 // Featured entries appear in the destinations section on the homepage and

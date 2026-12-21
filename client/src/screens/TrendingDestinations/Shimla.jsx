@@ -703,27 +703,27 @@ export default function Shimla() {
 
                     </div>
 
-                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-[400px] md:h-[500px]">
-                                           {[
-                                               Mallroad,
-                                               Theridge,
-                                               shimlawinter,
-                                               Jakhootemple,
-                                               shimlaabout,
-                                           ].map((photo, index) => (
-                                               <div
-                                                   key={index}
-                                                   className={`overflow-hidden rounded-[20px] md:rounded-[28px] ${index === 0 ? "md:col-span-2 md:row-span-2" : ""
-                                                       }`}
-                                               >
-                                                   <img
-                                                       src={photo}
-                                                       alt={`Manali travel gallery ${index + 1}`}
-                                                       className="w-full h-full object-cover hover:scale-110 transition duration-700"
-                                                   />
-                                               </div>
-                                           ))}
-                                       </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-[400px] md:h-[500px]">
+                        {[
+                            Mallroad,
+                            Theridge,
+                            shimlawinter,
+                            Jakhootemple,
+                            shimlaabout,
+                        ].map((photo, index) => (
+                            <div
+                                key={index}
+                                className={`overflow-hidden rounded-[20px] md:rounded-[28px] ${index === 0 ? "md:col-span-2 md:row-span-2" : ""
+                                    }`}
+                            >
+                                <img
+                                    src={photo}
+                                    alt={`Manali travel gallery ${index + 1}`}
+                                    className="w-full h-full object-cover hover:scale-110 transition duration-700"
+                                />
+                            </div>
+                        ))}
+                    </div>
 
                 </div>
 

@@ -48,7 +48,7 @@ function validate(body) {
   const title = clean(body.title, 160);
   const slug = makeSlug(body.slug || title);
   if (!title || !slug) return { error: "Title and a valid slug are required." };
-  if (["manali", "shimla", "spiti", "kasol"].includes(slug)) return { error: "This package name is reserved for an existing package page. Choose a different name." };
+  if (["manali", "shimla", "spiti", "kasol", "jammu-kashmir", "rajasthan", "uttarakhand", "leh-ladakh", "sikkim", "kerala", "goa"].includes(slug)) return { error: "This package URL is reserved for a destination or Coming Soon package page. Choose a different name." };
   const status = body.status === "published" ? "published" : "draft";
   const schemaSettings = validateSchemaSettings(body);
   if (schemaSettings.error) return { error: schemaSettings.error };
@@ -100,7 +100,7 @@ function validatePublishedPackage(data) {
 exports.listPublic = async (req, res, next) => {
   try {
     const [rows] = await db.execute(
-      "SELECT * FROM tour_packages WHERE status = 'published' ORDER BY is_featured DESC, display_order ASC, updated_at DESC"
+      "SELECT * FROM tour_packages WHERE status = 'published' AND slug NOT IN ('jammu-kashmir', 'rajasthan', 'uttarakhand', 'leh-ladakh', 'sikkim', 'kerala', 'goa') ORDER BY is_featured DESC, display_order ASC, updated_at DESC"
     );
     res.json({ success: true, packages: rows.map(serialize) });
   } catch (error) { next(error); }

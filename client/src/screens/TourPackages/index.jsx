@@ -6,6 +6,7 @@ import manalip from "../../assets/manalip.webp";
 import shimlap from "../../assets/shimlap.webp";
 import spitip from "../../assets/spitip.webp";
 import { landscape_dal_lake } from "../../data/destinations";
+import { comingSoonDestinations } from "../../data/comingSoonDestinations";
 import { API } from "../../admin/adminApi";
 
 const fallbackPackages = [
@@ -82,6 +83,18 @@ const fallbackPackages = [
             "A new Himalayan journey through the lakes, valleys and mountain landscapes of Jammu & Kashmir. Package details will be announced soon.",
         link: "/tour-packages/jammu-kashmir",
     },
+    ...comingSoonDestinations.map((destination) => ({
+        id: `coming-soon-${destination.slug}`,
+        title: `${destination.name} Escape`,
+        image: destination.heroImage,
+        badge: "Coming Soon",
+        duration: "Itinerary to be announced",
+        location: destination.name,
+        price: null,
+        status: "coming-soon",
+        description: `A Nestroam journey through ${destination.name} is in preparation. Package details will be announced soon.`,
+        link: `/tour-packages/${destination.slug}`,
+    })),
 ];
 
 const TourPackages = () => {
@@ -95,7 +108,7 @@ const TourPackages = () => {
             .then((data) => {
                 if (!active || !Array.isArray(data.packages) || data.packages.length === 0) return;
                 const managedPackages = data.packages
-                    .filter((item) => item.slug !== "jammu-kashmir")
+                    .filter((item) => !["jammu-kashmir", "rajasthan", "uttarakhand", "leh-ladakh", "sikkim", "kerala", "goa"].includes(item.slug))
                     .map((item) => ({
                     id: `managed-${item.id}`,
                     slug: item.slug,
@@ -300,6 +313,7 @@ const TourPackages = () => {
 
                                         <img
                                             src={item.image}
+                                            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = manalip; }}
                                             alt={item.title}
                                             className=""
                                         />

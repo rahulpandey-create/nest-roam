@@ -367,6 +367,7 @@ const Navbar = () => {
                                 className="flex items-center justify-between gap-3 bg-gray-100 px-4 py-3 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
                               >
                                 <span>{destination.name}</span>
+                                {destination.status === "coming-soon" && <span className="rounded-full bg-[#fff3d7] px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-[#805d1b]">Soon</span>}
                                 <svg
                                   viewBox="0 0 24 24"
                                   fill="none"

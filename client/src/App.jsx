@@ -47,6 +47,18 @@ import McleodGanj from './screens/TrendingDestinations/McleodGanj';
 import Dharamshala from './screens/TrendingDestinations/Dharamshala';
 import JammuKashmir from './screens/TrendingDestinations/JammuKashmir';
 import JammuKashmirPackage from './screens/TourPackages/Packages/JammuKashmirPackage';
+import Rajasthan from './screens/TrendingDestinations/Rajasthan';
+import Uttarakhand from './screens/TrendingDestinations/Uttarakhand';
+import LehLadakh from './screens/TrendingDestinations/LehLadakh';
+import Sikkim from './screens/TrendingDestinations/Sikkim';
+import Kerala from './screens/TrendingDestinations/Kerala';
+import Goa from './screens/TrendingDestinations/Goa';
+import RajasthanPackage from './screens/TourPackages/Packages/RajasthanPackage';
+import UttarakhandPackage from './screens/TourPackages/Packages/UttarakhandPackage';
+import LehLadakhPackage from './screens/TourPackages/Packages/LehLadakhPackage';
+import SikkimPackage from './screens/TourPackages/Packages/SikkimPackage';
+import KeralaPackage from './screens/TourPackages/Packages/KeralaPackage';
+import GoaPackage from './screens/TourPackages/Packages/GoaPackage';
 
 function Home() {
   return (
@@ -123,6 +135,12 @@ export function AppContent() {
           <Route path="mcleod-ganj" element={<McleodGanj />} />
           <Route path="dharamshala" element={<Dharamshala />} />
           <Route path="jammu-kashmir" element={<JammuKashmir />} />
+          <Route path="rajasthan" element={<Rajasthan />} />
+          <Route path="uttarakhand" element={<Uttarakhand />} />
+          <Route path="leh-ladakh" element={<LehLadakh />} />
+          <Route path="sikkim" element={<Sikkim />} />
+          <Route path="kerala" element={<Kerala />} />
+          <Route path="goa" element={<Goa />} />
         </Route>
 
         {/* Tour packages: /tour-packages/:packageSlug */}
@@ -133,6 +151,12 @@ export function AppContent() {
           <Route path="spiti" element={<SpitiPackage />} />
           <Route path="kasol" element={<KasolPackage />} />
           <Route path="jammu-kashmir" element={<JammuKashmirPackage />} />
+          <Route path="rajasthan" element={<RajasthanPackage />} />
+          <Route path="uttarakhand" element={<UttarakhandPackage />} />
+          <Route path="leh-ladakh" element={<LehLadakhPackage />} />
+          <Route path="sikkim" element={<SikkimPackage />} />
+          <Route path="kerala" element={<KeralaPackage />} />
+          <Route path="goa" element={<GoaPackage />} />
         </Route>
         <Route path="tour-packages/:slug" element={<DynamicPackage />} />
 

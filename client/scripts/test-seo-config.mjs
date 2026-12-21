@@ -8,6 +8,10 @@ const expectedRoutes = [
   "/destinations/mcleod-ganj", "/destinations/jammu-kashmir", "/tour-packages", "/tour-packages/manali",
   "/tour-packages/shimla", "/tour-packages/kasol", "/tour-packages/spiti",
   "/tour-packages/jammu-kashmir",
+  "/destinations/rajasthan", "/destinations/uttarakhand", "/destinations/leh-ladakh",
+  "/destinations/sikkim", "/destinations/kerala", "/destinations/goa",
+  "/tour-packages/rajasthan", "/tour-packages/uttarakhand", "/tour-packages/leh-ladakh",
+  "/tour-packages/sikkim", "/tour-packages/kerala", "/tour-packages/goa",
   "/adventure", "/about", "/contact", "/blogs",
 ];
 
@@ -26,7 +30,7 @@ assert.equal(seoConfig.routes["/blogs"].title, "Himachal Travel Blog: Tips & Gui
 assert.equal(seoConfig.routes["/blogs"].focusKeyword, "Himachal travel blog");
 
 const rewriteRules = await readFile(new URL("../public/.htaccess", import.meta.url), "utf8");
-for (const route of ["dharamshala", "mcleod-ganj", "jammu-kashmir", "blogs"]) {
+for (const route of ["dharamshala", "mcleod-ganj", "jammu-kashmir", "rajasthan", "uttarakhand", "leh-ladakh", "sikkim", "kerala", "goa", "blogs"]) {
   assert.ok(rewriteRules.includes(route), `Missing Apache route rule: ${route}`);
 }
 
