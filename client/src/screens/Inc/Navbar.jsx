@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -367,19 +366,25 @@ const Navbar = () => {
                                 className="flex items-center justify-between gap-3 bg-gray-100 px-4 py-3 rounded-lg text-[#1A2A4C] hover:bg-[#8DB828] hover:text-white transition-all duration-300"
                               >
                                 <span>{destination.name}</span>
-                                {destination.status === "coming-soon" && <span className="rounded-full bg-[#fff3d7] px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-[#805d1b]">Soon</span>}
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="1.8"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  aria-hidden="true"
-                                  className="h-4 w-4"
-                                >
-                                  <path d="M4 12h16M14 6l6 6-6 6" />
-                                </svg>
+                                <span className="flex items-center gap-2 shrink-0">
+                                  {destination.status === "coming-soon" && (
+                                    <span className="whitespace-nowrap rounded-full bg-[#fff3d7] px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-[#805d1b]">
+                                      Coming soon
+                                    </span>
+                                  )}
+                                  <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                    className="h-4 w-4"
+                                  >
+                                    <path d="M4 12h16M14 6l6 6-6 6" />
+                                  </svg>
+                                </span>
                               </Link>
                             ) : (
                               <div
