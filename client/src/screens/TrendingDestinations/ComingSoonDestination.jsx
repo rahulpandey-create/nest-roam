@@ -61,7 +61,7 @@ export default function ComingSoonDestination({ destinationSlug }) {
   return (
     <main className="mt-[-75px] overflow-hidden bg-white text-[#172b3a] md:mt-[-150px]">
       {/* HERO — aligned with the Manali and Shimla destination pages */}
-      <section className="relative flex h-[88vh] min-h-[680px] max-h-[900px] items-center">
+      <section className="relative flex h-[88vh] min-h-[820px] xl:min-h-[720px] md:min-h-[770px] lg:min-h-[690px] max-h-[900px] items-center">
         <DestinationImage
           src={destination.heroImage}
           alt={`${destination.name} scenic travel landscape`}
@@ -70,19 +70,17 @@ export default function ComingSoonDestination({ destinationSlug }) {
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#081c2b]/90 via-[#081c2b]/65 to-[#081c2b]/10" />
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pt-32 md:px-10 md:pt-40">
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pt-20 md:px-10 md:pt-40">
           <div className="max-w-[760px]">
             <Breadcrumbs pagePath={`/destinations/${destination.slug}`} className="mb-5" />
             <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#fff3d7] px-5 py-2 text-[13px] font-bold text-[#805d1b] shadow-sm">
               <BellRing size={15} /> Destination coming soon
             </span>
-            <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#c5ec8a] md:text-[15px]">
-              {destination.eyebrow}
-            </p>
+            
             <h1 className="fontsylegilda text-5xl leading-[1.05] text-white sm:text-6xl md:text-7xl">
               Discover {destination.name}
             </h1>
-            <p className="mt-5 max-w-[660px] text-base leading-7 text-white/90 md:text-[18px] md:leading-8">
+            <p className="mt-5 max-w-[660px] text-base leading-7 text-white/90 md:text-[16px] md:leading-8">
               {destination.description}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -100,7 +98,7 @@ export default function ComingSoonDestination({ destinationSlug }) {
                 Register Your Interest
               </SectionScrollButton>
             </div>
-            <div className="mt-10 flex max-w-[740px] flex-wrap gap-x-9 gap-y-5 border-t border-white/25 pt-6 text-white md:mt-14">
+            <div className="mt-10 flex max-w-[740px] flex-wrap gap-x-9 gap-y-5 border-t border-white/25 pt-6 text-white md:mt-10">
               {destination.metrics.map(([value, label]) => (
                 <div key={label} className="min-w-[110px]">
                   <p className="text-xl font-bold md:text-2xl">{value}</p>

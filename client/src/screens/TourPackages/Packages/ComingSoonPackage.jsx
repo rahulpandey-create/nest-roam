@@ -48,9 +48,9 @@ export default function ComingSoonPackage({ packageSlug }) {
   if (!item) return <NotFound />;
 
   return (
-    <main className="mt-[-75px] overflow-hidden bg-white text-[#172b3a] md:mt-[-150px]">
+    <main className="mt-[130px] overflow-hidden bg-white text-[#172b3a] xl:mt-[-130px] md:mt-[130px] lg:mt-[145px]">
       {/* PACKAGE HERO */}
-      <section className="relative flex min-h-[640px] items-end md:min-h-[740px]">
+      <section className="relative flex min-h-[640px] items-end xl:min-h-[740px] md:min-h-[580px] lg:min-h-[520px]">
         <PackageImage
           src={item.heroImage}
           alt={`${item.name} landscape for the upcoming Nestroam tour`}
@@ -59,12 +59,12 @@ export default function ComingSoonPackage({ packageSlug }) {
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#081c2b]/90 via-[#081c2b]/65 to-[#081c2b]/15" />
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-14 pt-48 md:px-10 md:pb-20 md:pt-64">
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-14 pt-8 md:px-10 md:pb-20 xl:pt-80 lg:pt-0 md:pt-0" >
           <Breadcrumbs pagePath={`/tour-packages/${item.packageSlug}`} className="mb-6" />
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#fff3d7] px-5 py-2 text-[13px] font-bold text-[#805d1b]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#fff3d7] px-5 py-2 text-[13px] mb-3 font-bold text-[#805d1b]">
             <BellRing size={15} /> Coming Soon · Not Open for Booking
           </span>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#c5ec8a]">Upcoming Nestroam Holidays package</p>
+         
           <h1 className="fontsylegilda mt-3 max-w-[900px] text-4xl leading-[1.08] text-white sm:text-5xl md:text-6xl">
             {item.packageTitle}
           </h1>

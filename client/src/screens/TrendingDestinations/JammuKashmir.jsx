@@ -110,18 +110,18 @@ export default function JammuKashmir() {
   return (
     <main className="mt-[-75px] overflow-hidden bg-white text-[#172b3a] md:mt-[-150px]">
       {/* HERO */}
-      <section className="relative flex h-[88vh] min-h-[680px] max-h-[900px] items-center">
+      <section className="relative flex h-[88vh] min-h-[920px] xl:min-h-[720px] md:min-h-[770px] lg:min-h-[690px] max-h-[900px] items-center">
         <KashmirImage
           src={landscape_dal_lake}
           alt="Dal Lake in Srinagar with the Himalayan mountains beyond"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#081c2b]/90 via-[#081c2b]/65 to-[#081c2b]/10" />
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pt-32 md:px-10 md:pt-40">
-          <div className="max-w-[760px]">
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pt-5 md:px-10 md:pt-40">
+          <div className="max-w-[790px]">
             <Breadcrumbs pagePath="/destinations/jammu-kashmir" className="mb-5" />
             <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#fff3d7] px-5 py-2 text-[13px] font-bold text-[#805d1b]"><BellRing size={15} /> Tour package coming soon</span>
-            <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#c5ec8a] md:text-[15px]">A Himalayan escape</p>
+           
             <h1 className="fontsylegilda text-5xl leading-[1.05] text-white sm:text-6xl md:text-7xl">Discover Jammu &amp; Kashmir</h1>
             <p className="mt-5 max-w-[650px] text-base leading-7 text-white/90 md:text-[18px] md:leading-8">
               From the lakeside charm of Srinagar to the open meadows of Gulmarg, Pahalgam and Sonamarg, explore a region filled with memorable mountain landscapes and local experiences.
@@ -132,7 +132,7 @@ export default function JammuKashmir() {
               </SectionScrollButton>
               <SectionScrollButton targetId="kashmir-enquiry" className="inline-flex min-h-[54px] items-center rounded-full border border-white/70 px-7 py-3 text-[15px] font-semibold text-white transition hover:bg-white hover:text-[#172b3a]">Plan Your Trip</SectionScrollButton>
             </div>
-            <div className="mt-10 flex flex-wrap gap-x-9 gap-y-5 border-t border-white/25 pt-6 text-white md:mt-14">
+            <div className="mt-10 flex flex-wrap gap-x-9 gap-y-5 border-t border-white/25 pt-6 text-white md:mt-10">
               <div><p className="text-xl font-bold md:text-2xl">Srinagar</p><p className="mt-1 text-xs text-white/70 md:text-sm">Gateway to the valley</p></div>
               <div><p className="text-xl font-bold md:text-2xl">4 Seasons</p><p className="mt-1 text-xs text-white/70 md:text-sm">Changing landscapes</p></div>
               <div><p className="text-xl font-bold md:text-2xl">5–7 Days</p><p className="mt-1 text-xs text-white/70 md:text-sm">Suggested first visit</p></div>
